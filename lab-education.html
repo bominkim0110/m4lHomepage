@@ -7,6 +7,42 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
 <style>
+/* mobile */
+.mnt,.mnb,.mlogin{display:none}
+html,body{overflow-x:clip}
+@media (max-width:760px){
+ header>div:first-child{flex-wrap:wrap!important;gap:0 10px!important;padding:10px 16px!important}
+ header>div:first-child>a:first-child img{height:24px!important}
+ header>div:first-child>div:last-child{order:1;margin-left:auto;gap:6px!important}
+ header>div:first-child>div:last-child>a:first-child{display:none!important}
+ header>div:first-child>div:last-child>a:last-child{font-size:13px!important;padding:8px 14px!important;min-height:36px!important}
+ .mnb{order:2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:#0F172A;cursor:pointer}
+ .mnb .mc{display:none}.mnt:checked+.mnb .mo{display:none}.mnt:checked+.mnb .mc{display:block}
+ .mnt:focus-visible+.mnb{outline:2px solid #4F46E5}
+ header nav[aria-label="주요 메뉴"]{order:3;display:none!important;flex-basis:100%;flex-direction:column;gap:0!important;max-height:calc(100vh - 64px);overflow-y:auto;padding:6px 0 14px;border-top:1px solid #EEF1F6;margin-top:10px;font-size:16px!important}
+ .mnt:checked~nav[aria-label="주요 메뉴"]{display:flex!important}
+ header nav[aria-label="주요 메뉴"]>a,header nav[aria-label="주요 메뉴"]>span,.dd>a,.dd>span{display:block;padding:12px 0!important;font-weight:700!important}
+ header nav[aria-label="주요 메뉴"]>a,header nav[aria-label="주요 메뉴"]>span,.dd{border-bottom:1px solid #F1F4F8}
+ .dd{display:block!important;padding:0!important;margin:0!important}
+ .ddb{display:none!important}
+ .ddp,.ddp[style]{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;border:0!important;box-shadow:none!important;background:none!important;top:auto!important}
+ .ddr{flex-wrap:wrap;gap:0 18px!important;padding:0 0 10px 12px!important;white-space:normal!important}
+ .ddr a{padding:6px 0!important;border:0!important;font-size:14px}
+ .ddr a[style*="margin-left:auto"]{margin-left:0!important}
+ .mlogin{display:block;padding:14px 0 0!important;font-size:15px;color:#475569!important;font-weight:600}
+ header>div:nth-child(2)>div{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:0 16px!important;gap:20px!important}
+ header>div:nth-child(2)>div>*{flex:none;padding:10px 0!important}
+ section[style*="padding: 112px"],section[style*="padding:112px"],section[style*="padding: 96px"],section[style*="padding:96px"]{padding-top:60px!important;padding-bottom:60px!important}
+ section[style*="112px 32px"],section[style*="96px 32px"],section[style*="112px 24px"],section[style*="96px 24px"]{padding-left:20px!important;padding-right:20px!important}
+ .hrot{padding:36px 0 40px!important}
+ .hrot .hs>:last-child{display:none!important}
+ .lift{overflow:hidden}
+ #shortcut span[aria-hidden="true"][style*="position:absolute"]{display:none!important}
+ h1{word-break:keep-all}
+ button[aria-expanded][style*="right: 24px; bottom: 24px"]{right:14px!important;bottom:14px!important;width:52px!important;height:52px!important}
+ section[role="dialog"][style*="bottom: 100px"]{right:12px!important;bottom:76px!important;height:min(520px,calc(100vh - 110px))!important}
+}
+
 /* nav sub-row on hover */
 .dd{display:inline-flex;align-items:center;gap:2px;padding:26px 0;margin:-26px 0}
 .ddb{border:0;background:transparent;padding:6px 4px;margin:-6px 0;color:#94A3B8;cursor:pointer;display:inline-flex;border-radius:6px;transition:transform .2s,color .2s}
@@ -75,7 +111,7 @@ body{margin:0}
 <style>.lift:hover .ib,details[open] .ib{background-color:#2F9E5B !important}.lift:hover .ib svg,details[open] .ib svg{stroke:#FFFFFF !important}.lift:hover{border-color:#2F9E5B66 !important}.tabb:hover{background:#FFFFFF !important}</style><div style="font-family: 'Pretendard', system-ui, sans-serif; color: #1B2333; background: #FFFFFF; word-break: keep-all; line-height: 1.6">
 <header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #EEF1F6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
-<a href="index.html" aria-label="메디포랩 홈" style="display: flex; align-items: center"><img src="assets/logo.png" alt="MEDI4LAB" style="height: 30px; width: auto; display: block"></a>
+<a href="index.html" aria-label="메디포랩 홈" style="display: flex; align-items: center"><img src="assets/logo.png" alt="MEDI4LAB" style="height: 30px; width: auto; display: block"></a><input type="checkbox" id="mnav" class="mnt" aria-label="메뉴 열기"><label for="mnav" class="mnb" aria-hidden="true"><svg class="mo" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="mc" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
 <nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 28px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
 <div class="dd"><a href="ims-leave.html" style="color: #334155">IMS</a><button type="button" class="ddb" aria-label="IMS 하위 메뉴" aria-controls="dd-ims"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-ims"><div class="ddr"><a href="ims-leave.html" style="--c:#15803D">근태·연차</a><a href="ims-staff.html" style="--c:#15803D">직원 관리</a><a href="ims-docs.html" style="--c:#15803D">서류·내규</a><a href="ims-stats.html" style="--c:#15803D">통계·인센티브</a><a href="ims-pl.html" style="--c:#15803D">손익 관리</a><a href="ims-receipt.html" style="--c:#15803D">영수증 AI 분석</a><a href="index.html#ims" style="--c:#15803D;margin-left:auto;color:#15803D">IMS 전체 보기 →</a></div></div></div>
 <div class="dd"><a href="cleanflow.html" style="color: #334155">클린플로우</a><button type="button" class="ddb" aria-label="클린플로우 하위 메뉴" aria-controls="dd-cf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-cf"><div class="ddr"><a href="cleanflow.html#detail" style="--c:#0369A1">예약 상세·세트 예약</a><a href="cleanflow.html#shortcut" style="--c:#0369A1">단축키</a><a href="cleanflow.html#patient" style="--c:#0369A1">환자 등록</a><a href="cleanflow.html#message" style="--c:#0369A1">문자·알림톡</a><a href="cleanflow.html#hours" style="--c:#0369A1">운영시간·휴무</a><a href="cleanflow.html#insight" style="--c:#0369A1">내원경로 통계</a><a href="cleanflow.html#secure" style="--c:#0369A1">보안·모바일</a><a href="cleanflow.html#top" style="--c:#0369A1;margin-left:auto;color:#0369A1">클린플로우 전체 보기 →</a></div></div></div>
@@ -83,7 +119,7 @@ body{margin:0}
 <a href="index.html#pricing" style="color: #334155">요금제</a>
 <div class="dd"><a href="4labs.html" aria-current="page" style="color: #14213D; font-weight: 800">4Labs 컨설팅</a><button type="button" class="ddb" aria-label="4Labs 컨설팅 하위 메뉴" aria-controls="dd-labs"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-labs"><div class="ddr"><a href="lab-startup.html" style="--c:#E9B200"><i style="background:#E9B200"></i>STARTUP LAB</a><a href="lab-agency.html" style="--c:#EE7A2B"><i style="background:#EE7A2B"></i>AGENCY LAB</a><a href="lab-marketing.html" style="--c:#D9483B"><i style="background:#D9483B"></i>MARKETING LAB</a><a href="lab-education.html" style="--c:#2F9E5B"><i style="background:#2F9E5B"></i>EDUCATION LAB</a><a href="4labs.html" style="--c:#14213D;margin-left:auto;color:#14213D">4Labs 소개 보기 →</a></div></div></div>
 <a href="index.html#faq" style="color: #334155">자주 묻는 질문</a>
-</nav>
+<a href="https://www.m4lims.com/login" target="_blank" rel="noopener" class="mlogin">로그인</a></nav>
 <div style="display: flex; align-items: center; gap: 10px">
 <a href="https://www.m4lims.com/login" target="_blank" rel="noopener" style="color: #334155; font-size: 15px; font-weight: 500; padding: 10px 14px">로그인</a>
 <a href="4labs.html?type=education#contact" class="btn" style="color: #FFFFFF; background: #14213D; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">컨설팅 문의</a>
