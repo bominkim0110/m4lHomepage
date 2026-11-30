@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMS 영수증 AI 분석 · 메디포랩</title><meta name="description" content="메디포랩은 2018년부터 병의원을 운영해 온 경험으로 병원 운영 프로그램 IMS, 예약 관리 클린플로우, 상담 화면 원페이지 컨설트와 4Labs 병원 컨설팅을 제공해요."><meta property="og:type" content="website"><meta property="og:site_name" content="메디포랩"><meta property="og:title" content="IMS 영수증 AI 분석 · 메디포랩"><meta property="og:description" content="메디포랩은 2018년부터 병의원을 운영해 온 경험으로 병원 운영 프로그램 IMS, 예약 관리 클린플로우, 상담 화면 원페이지 컨설트와 4Labs 병원 컨설팅을 제공해요."><meta property="og:image" content="/assets/og.png"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+/* nav sub-row on hover */
+.dd{display:inline-flex;align-items:center;gap:2px;padding:26px 0;margin:-26px 0}
+.ddb{border:0;background:transparent;padding:6px 4px;margin:-6px 0;color:#94A3B8;cursor:pointer;display:inline-flex;border-radius:6px;transition:transform .2s,color .2s}
+.dd:hover .ddb,.dd:focus-within .ddb{color:#334155;transform:rotate(180deg)}
+.ddp{position:absolute;left:0;right:0;top:100%;z-index:40;background:#FFFFFF;border-top:1px solid #F1F4F8;border-bottom:1px solid #EEF1F6;box-shadow:0 10px 20px rgba(15,23,42,.05);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.dd:hover .ddp,.dd:focus-within .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease,visibility 0s}
+.ddr{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:600;white-space:nowrap}
+.ddr a{display:inline-flex;align-items:center;gap:7px;padding:12px 0;color:#64748B;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.ddr a:hover,.ddr a:focus-visible{color:var(--c);border-bottom-color:var(--c)}
+.ddr i{width:8px;height:8px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){.ddp,.ddb{transition:none}}
+
+@font-face{font-family:'Pretendard';src:url(/assets/fonts/PretendardVariable.woff2) format('woff2-variations'),url(/assets/fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+body{margin:0;background:#FFFFFF}*{box-sizing:border-box}
+a{text-decoration:none}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(15,23,42,0.12)}
+.btn{transition:background .2s ease,transform .2s ease}
+.ctab{display:inline-flex;transition:transform .25s ease,box-shadow .25s ease}.ctab:hover{background:#FFFFFF!important;transform:translateY(-3px) scale(1.03);box-shadow:0 16px 34px rgba(0,0,0,.22)}.btn:hover{background:#3730A3!important;transform:translateY(-1px)}
+.navl{transition:color .2s}.navl:hover{color:#0F172A!important}
+.reveal{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+@keyframes rv{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.hc{animation:hc .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hc{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+html{scroll-behavior:smooth}
+.rstep{border:2px solid transparent;transition:none}
+@keyframes rsOn{0%,100%{transform:none;border-color:transparent;box-shadow:0 14px 34px rgba(15,23,42,.08)}8%,30%{transform:translateY(-10px);border-color:var(--sc);box-shadow:0 26px 48px rgba(15,23,42,.14)}38%{transform:none;border-color:transparent;box-shadow:0 14px 34px rgba(15,23,42,.08)}}
+.rs1{animation:rsOn 6s ease-in-out infinite}.rs2{animation:rsOn 6s ease-in-out 2s infinite}.rs3{animation:rsOn 6s ease-in-out 4s infinite}
+@keyframes raFill{0%,22%{transform:translateX(-100%)}36%,60%{transform:none}70%,100%{transform:translateX(100%)}}
+.rarr>span{animation:raFill 6s ease-in-out infinite}.ra2>span{animation-delay:2s}
+@media (max-width:720px){.rarr{display:none}}
+@media (prefers-reduced-motion:reduce){.rs1,.rs2,.rs3,.rarr>span{animation:none}}
+
+@media (max-width:720px){.hc{margin-top:0!important;flex:1 1 140px!important;padding:20px 12px!important}}
+@media (prefers-reduced-motion:reduce){.reveal,.hc{animation:none}.lift,.btn{transition:none}.lift:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+
+
+
+
+<style>
+body{margin:0}
+.kbtn{transition:transform .2s ease,box-shadow .2s ease}.kbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
+</style>
+
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-page">
+<div id="top" style="font-family:'Pretendard',system-ui,sans-serif;color:#0F172A;background:#FFFFFF;word-break:keep-all;line-height:1.6">
+<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #EEF1F6">
+<div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px">
+<a href="index.html" aria-label="메디포랩 홈" style="display:flex;align-items:center"><img src="assets/logo.png" alt="MEDI4LAB" style="height:30px;width:auto;display:block"></a>
+<nav aria-label="주요 메뉴" style="display:flex;flex-wrap:wrap;gap:4px 28px;flex:1 1 auto;font-size:15px;font-weight:500">
+<a href="index.html#ims" class="navl" style="color:#15803D;font-weight:800">IMS</a>
+<div class="dd"><a href="cleanflow.html" class="navl" style="color:#334155">클린플로우</a><button type="button" class="ddb" aria-label="클린플로우 하위 메뉴" aria-controls="dd-cf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-cf" style="top:74px"><div class="ddr"><a href="cleanflow.html#detail" style="--c:#0369A1">예약 상세·세트 예약</a><a href="cleanflow.html#shortcut" style="--c:#0369A1">단축키</a><a href="cleanflow.html#patient" style="--c:#0369A1">환자 등록</a><a href="cleanflow.html#message" style="--c:#0369A1">문자·알림톡</a><a href="cleanflow.html#hours" style="--c:#0369A1">운영시간·휴무</a><a href="cleanflow.html#insight" style="--c:#0369A1">내원경로 통계</a><a href="cleanflow.html#secure" style="--c:#0369A1">보안·모바일</a><a href="cleanflow.html#top" style="--c:#0369A1;margin-left:auto;color:#0369A1">클린플로우 전체 보기 →</a></div></div></div>
+<a href="index.html#consult" class="navl" style="color:#334155">원페이지 컨설트</a>
+<a href="index.html#pricing" class="navl" style="color:#334155">요금제</a>
+<div class="dd"><a href="4labs.html" class="navl" style="color:#334155">4Labs 컨설팅</a><button type="button" class="ddb" aria-label="4Labs 컨설팅 하위 메뉴" aria-controls="dd-labs"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-labs" style="top:74px"><div class="ddr"><a href="lab-startup.html" style="--c:#E9B200"><i style="background:#E9B200"></i>STARTUP LAB</a><a href="lab-agency.html" style="--c:#EE7A2B"><i style="background:#EE7A2B"></i>AGENCY LAB</a><a href="lab-marketing.html" style="--c:#D9483B"><i style="background:#D9483B"></i>MARKETING LAB</a><a href="lab-education.html" style="--c:#2F9E5B"><i style="background:#2F9E5B"></i>EDUCATION LAB</a><a href="4labs.html" style="--c:#14213D;margin-left:auto;color:#14213D">4Labs 소개 보기 →</a></div></div></div>
+<a href="index.html#faq" class="navl" style="color:#334155">자주 묻는 질문</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<a href="https://www.m4lims.com/login" target="_blank" rel="noopener" style="color:#334155;font-size:15px;font-weight:500;padding:10px 14px">로그인</a>
+<a href="https://www.m4lims.com/payments/plans" target="_blank" rel="noopener" class="btn" style="background:#4F46E5;color:#FFFFFF;font-size:15px;font-weight:700;padding:11px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">30일 무료 체험</a>
+</div></div>
+<div style="border-top:1px solid #F1F4F8"><div style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:4px 24px;flex-wrap:wrap;font-size:14px;font-weight:600"><a href="ims-leave.html" class="navl" style="color:#64748B;padding:10px 0">근태·연차</a><a href="ims-staff.html" class="navl" style="color:#64748B;padding:10px 0">직원 관리</a><a href="ims-docs.html" class="navl" style="color:#64748B;padding:10px 0">서류·내규</a><a href="ims-stats.html" class="navl" style="color:#64748B;padding:10px 0">통계·인센티브</a><a href="ims-pl.html" class="navl" style="color:#64748B;padding:10px 0">손익 관리</a><span style="color:#15803D;border-bottom:2px solid #15803D;padding:10px 0">영수증 AI 분석</span></div></div>
+</header>
+<section style="background:linear-gradient(180deg,#EAF7F9 0%,#FFFFFF 100%);padding:96px 24px 72px;overflow:hidden">
+<div style="max-width:1200px;margin:0 auto;text-align:center">
+<p style="margin:0;font-size:15px;font-weight:800;color:#0E7490">IMS 영수증 AI 분석</p>
+<h1 style="margin:12px 0 0;font-size:clamp(36px,5vw,60px);font-weight:900;letter-spacing:-0.035em;line-height:1.2">거래명세서, 사진 한 장이면<br>지출 정리 끝</h1>
+<p style="margin:22px auto 0;max-width:640px;font-size:19px;color:#475569">거래처와 주고받는 명세서를 올리면 AI가 거래일과 거래처, 금액을 읽어 거래내역으로 정리해요. 장부에 옮겨 적는 시간이 사라져요.</p>
+<div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<a href="https://www.m4lims.com/payments/plans" target="_blank" rel="noopener" class="btn" style="background:#4F46E5;color:#FFFFFF;font-size:17px;font-weight:800;padding:15px 30px;border-radius:999px">30일 무료로 시작하기</a>
+<a href="index.html#pricing" style="background:#FFFFFF;color:#0F172A;border:1px solid #D9DEE7;font-size:17px;font-weight:700;padding:15px 30px;border-radius:999px">요금제 보기</a>
+</div>
+<div style="margin-top:64px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:stretch"><div class="rstep rs1" style="--sc:#0E7490;flex:1 1 220px;max-width:300px;background:#FFFFFF;border-radius:22px;padding:28px 22px;text-align:left;box-shadow:0 14px 34px rgba(15,23,42,0.08)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:52px;height:52px;border-radius:16px;background:#ECFEFF;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></span><span style="font-size:30px;font-weight:900;color:#E2E8F0">1</span></div><p style="margin:16px 0 0;font-size:19px;font-weight:800">촬영·업로드</p><p style="margin:6px 0 0;font-size:14px;color:#64748B;line-height:1.55">명세서를 휴대폰으로 찍거나<br>이미지로 올려요</p></div><span aria-hidden="true" class="rarr ra1" style="align-self:center;position:relative;width:44px;height:4px;border-radius:2px;background:#E2E8F0;overflow:hidden"><span style="position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#0E7490,#059669)"></span></span><div class="rstep rs2" style="--sc:#059669;flex:1 1 220px;max-width:300px;background:#FFFFFF;border-radius:22px;padding:28px 22px;text-align:left;box-shadow:0 14px 34px rgba(15,23,42,0.08)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:52px;height:52px;border-radius:16px;background:#ECFDF5;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><span style="font-size:30px;font-weight:900;color:#E2E8F0">2</span></div><p style="margin:16px 0 0;font-size:19px;font-weight:800">AI 분석</p><p style="margin:6px 0 0;font-size:14px;color:#64748B;line-height:1.55">거래일, 거래처, 분류,<br>총금액을 자동으로 읽어요</p></div><span aria-hidden="true" class="rarr ra2" style="align-self:center;position:relative;width:44px;height:4px;border-radius:2px;background:#E2E8F0;overflow:hidden"><span style="position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#0E7490,#059669)"></span></span><div class="rstep rs3" style="--sc:#2453B8;flex:1 1 220px;max-width:300px;background:#FFFFFF;border-radius:22px;padding:28px 22px;text-align:left;box-shadow:0 14px 34px rgba(15,23,42,0.08)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="width:52px;height:52px;border-radius:16px;background:#EEF2FF;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2453B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span style="font-size:30px;font-weight:900;color:#E2E8F0">3</span></div><p style="margin:16px 0 0;font-size:19px;font-weight:800">지출 내역 정리</p><p style="margin:6px 0 0;font-size:14px;color:#64748B;line-height:1.55">월별·거래처별 지출이<br>바로 쌓여요</p></div></div>
+</div></section>
+<section id="upload" class="reveal" style="padding:56px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="margin:0;font-size:clamp(28px,3.2vw,40px);font-weight:900;letter-spacing:-0.025em;line-height:1.3">사진 한 장 올리면 등록 끝</h2>
+<p style="margin:12px 0 0;font-size:19px;color:#475569">거래처에서 받은 명세서를 휴대폰으로 찍거나 이미지 파일로 올리면 돼요.</p>
+<div style="margin-top:32px;border-radius:28px;padding:clamp(22px,3.5vw,44px);background:linear-gradient(135deg,#E2F6F8 0%,#F6FCFD 55%,#DDF1F4 100%);display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px;min-width:0"><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #0E749033"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">휴대폰으로 찍거나<br><strong style="color:#0F172A;font-weight:800">이미지 파일을 끌어다 놓으면 돼요</strong></p></div><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #0E749033"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">병원을 고르고 등록하면<br><strong style="color:#0F172A;font-weight:800">장부에 옮겨 적을 필요가 없어요</strong></p></div></div>
+<div style="flex:1.6 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;min-width:0;align-items:start"><div class="lift" style="background:#FFFFFF;border:1px solid #E5E9F0;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,0.08);min-width:0;"><div style="display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:18px;font-weight:800;color:#0F172A">명세서 지출분석</p><span style="background:#2453B8;color:#FFFFFF;font-size:12px;font-weight:700;border-radius:8px;padding:6px 12px">지출관리</span></div>
+<p style="margin:4px 0 0;font-size:13px;color:#64748B">거래명세서 사진을 업로드하거나 촬영해 주세요.</p>
+<div style="min-width:0;margin-top:12px"><p style="margin:0;font-size:12px;font-weight:700;color:#64748B">병원 선택</p><div style="margin-top:5px;border:1px solid #E6EAF0;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600;color:#0F172A">메디포랩의원 ▾</div></div>
+<p style="margin:12px 0 5px;font-size:12px;font-weight:700;color:#64748B">거래명세서 이미지 업로드</p>
+<div style="border:1.5px dashed #94C9D4;background:#F3FBFC;border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="width:230px;flex:none"><div style="background:#FFFEFA;border:1px solid #E7E2D3;border-radius:4px;padding:12px 12px;font-size:10.5px;color:#334155;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(15,23,42,0.12)">
+<p style="margin:0;text-align:center;font-size:13px;font-weight:900;letter-spacing:.2em">거래명세서</p>
+<p style="margin:6px 0 0">공급자 (주)한빛메디칼 · 2026.11.18</p><p style="margin:0">공급받는자 메디포랩의원</p>
+<table style="width:100%;border-collapse:collapse;margin-top:6px"><tr style="font-weight:800"><td style="padding:3px 4px">품목</td><td style="padding:3px 4px;text-align:right">수량</td><td style="padding:3px 4px;text-align:right">금액</td></tr><tr><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;white-space:nowrap">멸균거즈 4×4</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">10</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">320,000</td></tr><tr><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;white-space:nowrap">일회용 주사기 3cc</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">5</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">240,000</td></tr><tr><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;white-space:nowrap">알코올 솜</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">20</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">250,000</td></tr><tr><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;white-space:nowrap">니트릴 장갑 M</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">8</td><td style="padding:3px 4px;border-top:1px dashed #CBD5E1;text-align:right">474,000</td></tr></table>
+<p style="margin:6px 0 0;text-align:right;font-weight:900;font-size:12px">합계 1,284,000원</p></div></div><div style="flex:1;min-width:140px"><p style="margin:0;font-size:13px;font-weight:800;color:#0E7490">명세서_한빛메디칼.jpg</p><p style="margin:2px 0 0;font-size:12px;color:#64748B">사진 1장 · 2.1MB</p></div></div>
+<div style="margin-top:14px;display:flex;justify-content:space-between"><span style="font-size:13px;font-weight:700;border:1px solid #E6EAF0;border-radius:8px;padding:7px 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 휴대폰 촬영</span><span style="background:#2453B8;color:#FFFFFF;font-size:13px;font-weight:700;border-radius:8px;padding:7px 16px">등록하기</span></div></div></div>
+</div>
+<p style="margin:10px 4px 0;font-size:13px;color:#94A3B8;text-align:right">화면은 이해를 돕기 위한 예시예요</p>
+</div></section>
+<section id="ai" class="reveal" style="padding:56px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="margin:0;font-size:clamp(28px,3.2vw,40px);font-weight:900;letter-spacing:-0.025em;line-height:1.3">명세서 여러 장도 한 번에, AI가 읽어서 등록</h2>
+<p style="margin:12px 0 0;font-size:19px;color:#475569">파일마다 거래일·거래처·분류·총금액을 AI가 읽고, 확인한 뒤 한 번에 거래내역으로 등록해요.</p>
+<div style="margin-top:32px;border-radius:28px;padding:clamp(22px,3.5vw,44px);background:linear-gradient(135deg,#E6F6EC 0%,#F6FBF8 55%,#E1F2E7 100%);display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px;min-width:0"><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #15803D33"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">최대 30개 파일을 한 번에 올리면<br><strong style="color:#0F172A;font-weight:800">파일마다 거래 요약이 만들어져요</strong></p></div><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #15803D33"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">거래일·거래처·분류·총금액을 확인하고<br><strong style="color:#0F172A;font-weight:800">등록 가능한 건을 한 번에 저장해요</strong></p></div><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #15803D33"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">원본 명세서는<br><strong style="color:#0F172A;font-weight:800">거래내역에 그대로 첨부돼요</strong></p></div></div>
+<div style="flex:1.6 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;min-width:0;align-items:start"><div class="lift" style="background:#FFFFFF;border:1px solid #E5E9F0;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,0.08);min-width:0;grid-column:1/-1;padding:24px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><p style="margin:0;font-size:18px;font-weight:800;color:#0F172A">AI 명세서 등록</p><p style="margin:2px 0 0;font-size:12px;color:#64748B">메디포랩의원 · 파일별 거래 요약을 확인하고 등록하세요</p></div><div style="display:flex;gap:6px"><span style="font-size:12px;font-weight:700;border:1px solid #E6EAF0;border-radius:8px;padding:6px 10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg> 촬영</span><span style="font-size:12px;font-weight:700;background:#2453B8;color:#FFFFFF;border-radius:8px;padding:6px 10px">+ 파일 선택</span></div></div>
+<div style="margin-top:12px;border:1.5px dashed #94C9D4;background:#F3FBFC;border-radius:12px;padding:10px 14px;font-size:12px;color:#64748B"><b style="color:#0F172A">여러 파일을 한 번에</b> · JPG, PNG, WebP, PDF · 파일당 10MB · 최대 30개</div>
+<p style="margin:12px 0 8px;font-size:12px;color:#64748B">전체 <b style="color:#2453B8">3개</b> · 등록 가능 <b style="color:#2453B8">3</b> · 등록 완료 <b style="color:#047857">0</b></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-items:start"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div style="display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:10px;background:#ECFEFF;border:1px solid #A5E3EC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div style="min-width:0;flex:1"><p style="margin:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">명세서_한빛메디칼.jpg</p><p style="margin:0;font-size:11px;color:#64748B">(주)한빛메디칼 · 1,284,000원</p></div><span style="font-size:12px;font-weight:700;color:#047857;background:#ECFDF5;border-radius:999px;padding:3px 10px;white-space:nowrap">등록 가능</span></div><div style="display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid #E6EAF0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div style="min-width:0;flex:1"><p style="margin:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">명세서_바른소모품.pdf</p><p style="margin:0;font-size:11px;color:#64748B">바른소모품 · 318,500원</p></div><span style="font-size:12px;font-weight:700;color:#047857;background:#ECFDF5;border-radius:999px;padding:3px 10px;white-space:nowrap">등록 가능</span></div><div style="display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid #E6EAF0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><div style="min-width:0;flex:1"><p style="margin:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">사무용품_11월.png</p><p style="margin:0;font-size:11px;color:#64748B">사무용품몰 · 96,000원</p></div><span style="font-size:12px;font-weight:700;color:#047857;background:#ECFDF5;border-radius:999px;padding:3px 10px;white-space:nowrap">등록 가능</span></div></div><div style="border:1px solid #E6EAF0;border-radius:12px;padding:12px 14px;min-width:0"><p style="margin:0 0 6px;font-size:12px;font-weight:800;color:#0E7490">거래 요약 · AI 분석</p><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #F1F4F8;font-size:13px"><span style="color:#64748B">거래일</span><b>2026-11-18</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #F1F4F8;font-size:13px"><span style="color:#64748B">거래처</span><b>(주)한빛메디칼</b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #F1F4F8;font-size:13px"><span style="color:#64748B">분류</span><b>의약품재료비 <span style="color:#64748B;font-weight:500">의료비용</span></b></div><div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #F1F4F8;font-size:13px"><span style="color:#64748B">총금액</span><b>1,284,000원</b></div><p style="margin:8px 0 0;font-size:11px;color:#64748B">원본 명세서는 거래에 첨부돼요.</p></div></div>
+<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #E6EAF0;padding-top:12px;flex-wrap:wrap"><span style="font-size:13px;font-weight:800">3개 파일 · 합계 1,698,500원</span><span style="background:#2453B8;color:#FFFFFF;font-size:13px;font-weight:700;border-radius:8px;padding:8px 14px">✓ 등록 가능한 3건 등록</span></div></div></div>
+</div>
+<p style="margin:10px 4px 0;font-size:13px;color:#94A3B8;text-align:right">화면은 이해를 돕기 위한 예시예요</p>
+</div></section>
+<section id="monthly" class="reveal" style="padding:56px 24px">
+<div style="max-width:1200px;margin:0 auto">
+<h2 style="margin:0;font-size:clamp(28px,3.2vw,40px);font-weight:900;letter-spacing:-0.025em;line-height:1.3">이번 달 지출부터 손익까지, 알아서 이어져요</h2>
+<p style="margin:12px 0 0;font-size:19px;color:#475569">명세서를 올릴 때마다 사용 금액과 건수가 쌓이고, 손익 흐름표에도 바로 반영돼요.</p>
+<div style="margin-top:32px;border-radius:28px;padding:clamp(22px,3.5vw,44px);background:linear-gradient(135deg,#E8F0FD 0%,#F7FAFF 55%,#E3ECFB 100%);display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px;min-width:0"><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #2453B833"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2453B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">이번 달 사용 금액과 건수가<br><strong style="color:#0F172A;font-weight:800">홈 화면에 바로 보여요</strong></p></div><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #2453B833"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2453B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">거래처별로 얼마나 썼는지<br><strong style="color:#0F172A;font-weight:800">지출상세내역에서 확인해요</strong></p></div><div class="lift" style="display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border-radius:18px;padding:22px 24px;box-shadow:0 8px 24px rgba(15,23,42,0.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #2453B833"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2453B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><p style="margin:0;font-size:19px;line-height:1.45;color:#334155">명세서 분류는 매출원가·관리비로<br><strong style="color:#0F172A;font-weight:800">손익 흐름표에 자동 반영돼요</strong></p></div></div>
+<div style="flex:1.6 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;min-width:0;align-items:start"><div class="lift" style="background:#FFFFFF;border:1px solid #E5E9F0;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,0.08);min-width:0;"><span style="width:32px;height:32px;border-radius:9px;background:#ECFDF5;display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></span>
+<p style="margin:10px 0 0;font-size:15px;font-weight:800">영수증 AI분석</p><p style="margin:2px 0 0;font-size:12px;color:#64748B">이번 달 사용금액 및 건수</p>
+<div style="margin-top:12px;border-top:1px solid #F1F4F8;padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px"><div style="display:flex;justify-content:space-between"><span>금액</span><b style="font-size:18px">1,887,760원</b></div><div style="display:flex;justify-content:space-between"><span>건수</span><b>17건</b></div><p style="margin:4px 0 0;color:#2453B8;font-weight:700">지출상세내역 →</p></div></div><div class="lift" style="background:#FFFFFF;border:1px solid #E5E9F0;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,0.08);min-width:0;"><p style="margin:0;font-size:18px;font-weight:800;color:#0F172A">11월 거래처별 지출</p><p style="margin:2px 0 0;font-size:12px;color:#64748B">명세서 17건 · 1,887,760원</p><div style="margin-top:14px;display:flex;flex-direction:column;gap:12px"><div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">(주)한빛메디칼 <span style="color:#64748B;font-weight:500">6건</span></span><span style="font-weight:800">1,284,000원</span></div><div style="margin-top:5px;height:8px;border-radius:99px;background:#EEF2F5"><div style="width:100%;height:100%;border-radius:99px;background:#14A3B8"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">바른소모품 <span style="color:#64748B;font-weight:500">5건</span></span><span style="font-weight:800">318,500원</span></div><div style="margin-top:5px;height:8px;border-radius:99px;background:#EEF2F5"><div style="width:24%;height:100%;border-radius:99px;background:#14A3B8"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">하나약품 <span style="color:#64748B;font-weight:500">4건</span></span><span style="font-weight:800">189,260원</span></div><div style="margin-top:5px;height:8px;border-radius:99px;background:#EEF2F5"><div style="width:14%;height:100%;border-radius:99px;background:#14A3B8"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">사무용품몰 <span style="color:#64748B;font-weight:500">2건</span></span><span style="font-weight:800">96,000원</span></div><div style="margin-top:5px;height:8px;border-radius:99px;background:#EEF2F5"><div style="width:7%;height:100%;border-radius:99px;background:#14A3B8"></div></div></div></div></div><div class="lift" style="background:#FFFFFF;border:1px solid #E5E9F0;border-radius:18px;padding:20px;box-shadow:0 18px 40px rgba(15,23,42,0.08);min-width:0;grid-column:1/-1;padding:24px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:start">
+<div><p style="margin:0;font-size:18px;font-weight:800;color:#0F172A">손익 흐름표에 자동 반영</p><p style="margin:2px 0 8px;font-size:12px;color:#64748B">명세서 분류가 손익 항목으로 바로 들어가요</p><div style="display:grid;grid-template-columns:1fr auto 24px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #F1F4F8;font-size:13px"><span><b>의약품재료비</b><br><span style="font-size:11px;color:#64748B">명세서 분류</span></span><span style="font-weight:800;text-align:right">1,284,000원</span><span style="color:#94A3B8;text-align:center">→</span><span style="font-size:12px;font-weight:700;color:#0E7490;background:#0E749014;border-radius:999px;padding:4px 10px;white-space:nowrap">매출원가</span></div><div style="display:grid;grid-template-columns:1fr auto 24px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #F1F4F8;font-size:13px"><span><b>치료재료대</b><br><span style="font-size:11px;color:#64748B">명세서 분류</span></span><span style="font-weight:800;text-align:right">318,500원</span><span style="color:#94A3B8;text-align:center">→</span><span style="font-size:12px;font-weight:700;color:#0E7490;background:#0E749014;border-radius:999px;padding:4px 10px;white-space:nowrap">매출원가</span></div><div style="display:grid;grid-template-columns:1fr auto 24px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #F1F4F8;font-size:13px"><span><b>의약품</b><br><span style="font-size:11px;color:#64748B">명세서 분류</span></span><span style="font-weight:800;text-align:right">189,260원</span><span style="color:#94A3B8;text-align:center">→</span><span style="font-size:12px;font-weight:700;color:#0E7490;background:#0E749014;border-radius:999px;padding:4px 10px;white-space:nowrap">매출원가</span></div><div style="display:grid;grid-template-columns:1fr auto 24px auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #F1F4F8;font-size:13px"><span><b>소모품비</b><br><span style="font-size:11px;color:#64748B">명세서 분류</span></span><span style="font-weight:800;text-align:right">96,000원</span><span style="color:#94A3B8;text-align:center">→</span><span style="font-size:12px;font-weight:700;color:#6D28D9;background:#6D28D914;border-radius:999px;padding:4px 10px;white-space:nowrap">관리비</span></div>
+<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;background:#ECFEFF;border-radius:10px;padding:10px 12px;font-size:13px"><span style="font-weight:700;color:#0E7490">11월 매출원가 반영</span><b style="color:#0E7490">+1,791,760원</b></div></div>
+<div><p style="margin:0;font-size:14px;font-weight:800">월별 명세서 지출 <span style="font-size:12px;color:#64748B;font-weight:600">단위 만원</span></p><div style="margin-top:8px"><svg viewBox="0 0 300 170" width="100%" role="img" aria-label="월별 명세서 지출 합계" style="display:block;height:auto;font-family:Pretendard, system-ui, sans-serif"><line x1="44" x2="292" y1="144.0" y2="144.0" stroke="#CBD5E1" stroke-width="1"/><text x="36" y="147.5" text-anchor="end" font-size="10" fill="#94A3B8">0</text><line x1="44" x2="292" y1="113.5" y2="113.5" stroke="#EEF2F6" stroke-width="1"/><text x="36" y="117.0" text-anchor="end" font-size="10" fill="#94A3B8">50</text><line x1="44" x2="292" y1="83.0" y2="83.0" stroke="#EEF2F6" stroke-width="1"/><text x="36" y="86.5" text-anchor="end" font-size="10" fill="#94A3B8">100</text><line x1="44" x2="292" y1="52.5" y2="52.5" stroke="#EEF2F6" stroke-width="1"/><text x="36" y="56.0" text-anchor="end" font-size="10" fill="#94A3B8">150</text><line x1="44" x2="292" y1="22.0" y2="22.0" stroke="#EEF2F6" stroke-width="1"/><text x="36" y="25.5" text-anchor="end" font-size="10" fill="#94A3B8">200</text><path d="M51.9,144.0V61.4Q51.9,57.4 55.9,57.4H73.5Q77.5,57.4 77.5,61.4V144.0Z" fill="#A5E3EC"><title>6월 142만원</title></path><text x="64.7" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">6월</text><path d="M93.2,144.0V45.5Q93.2,41.5 97.2,41.5H114.8Q118.8,41.5 118.8,45.5V144.0Z" fill="#A5E3EC"><title>7월 168만원</title></path><text x="106.0" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">7월</text><path d="M134.5,144.0V68.1Q134.5,64.1 138.5,64.1H156.1Q160.1,64.1 160.1,68.1V144.0Z" fill="#A5E3EC"><title>8월 131만원</title></path><text x="147.3" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">8월</text><path d="M175.9,144.0V40.6Q175.9,36.6 179.9,36.6H197.5Q201.5,36.6 201.5,40.6V144.0Z" fill="#A5E3EC"><title>9월 176만원</title></path><text x="188.7" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">9월</text><path d="M217.2,144.0V54.7Q217.2,50.7 221.2,50.7H238.8Q242.8,50.7 242.8,54.7V144.0Z" fill="#A5E3EC"><title>10월 153만원</title></path><text x="230.0" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">10월</text><path d="M258.5,144.0V32.7Q258.5,28.7 262.5,28.7H280.1Q284.1,28.7 284.1,32.7V144.0Z" fill="#0E7490"><title>11월 189만원</title></path><text x="271.3" y="162" text-anchor="middle" font-size="10" fill="#94A3B8">11월</text><text x="271.3" y="21.7" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">189</text></svg></div><a href="ims-pl.html#flow" style="display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#2453B8">손익 흐름표 보기 →</a></div>
+</div></div></div>
+</div>
+<p style="margin:10px 4px 0;font-size:13px;color:#94A3B8;text-align:right">화면은 이해를 돕기 위한 예시예요</p>
+</div></section>
+<section style="padding:96px 24px 40px"><div style="max-width:1200px;margin:0 auto">
+<h2 style="margin:0;font-size:clamp(26px,2.8vw,34px);font-weight:900;letter-spacing:-0.02em">IMS로 함께 정리하는 업무</h2>
+<div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px"><a href="ims-leave.html" class="lift" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:20px;padding:26px;color:#0F172A"><span style="width:48px;height:48px;border-radius:14px;background:#ECFDF5;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><p style="margin:18px 0 0;font-size:20px;font-weight:800">근태·연차</p><p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569">연차·초과근무 신청과 결재, 카카오 알림톡, 연차 대장</p><p style="margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;color:#15803D">더 알아보기 →</p></a><a href="ims-staff.html" class="lift" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:20px;padding:26px;color:#0F172A"><span style="width:48px;height:48px;border-radius:14px;background:#ECFDF5;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg></span><p style="margin:18px 0 0;font-size:20px;font-weight:800">직원 관리</p><p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569">직원 목록, 급여 이력, 직급·연봉 기준표, 근무시간표, 조직도</p><p style="margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;color:#15803D">더 알아보기 →</p></a><a href="ims-docs.html" class="lift" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:20px;padding:26px;color:#0F172A"><span style="width:48px;height:48px;border-radius:14px;background:#EEF2FF;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2453B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><p style="margin:18px 0 0;font-size:20px;font-weight:800">서류·내규</p><p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569">문서 양식 13종, 재직증명서 발급, 병원 자료실</p><p style="margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;color:#2453B8">더 알아보기 →</p></a><a href="ims-stats.html" class="lift" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:20px;padding:26px;color:#0F172A"><span style="width:48px;height:48px;border-radius:14px;background:#FEF3C7;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="16" y="9" width="3" height="8" rx="1"/></svg></span><p style="margin:18px 0 0;font-size:20px;font-weight:800">통계·인센티브</p><p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569">일일 결산, 요일별 진료 통계, 직원별 실적과 인센티브</p><p style="margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;color:#B45309">더 알아보기 →</p></a><a href="ims-pl.html" class="lift" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:20px;padding:26px;color:#0F172A"><span style="width:48px;height:48px;border-radius:14px;background:#F3F0FF;display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 3 7-7"/><path d="M15 8h5v5"/></svg></span><p style="margin:18px 0 0;font-size:20px;font-weight:800">손익 관리</p><p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#475569">거래내역 관리, 월간 손익계산서, AI 지출 분석</p><p style="margin:auto 0 0;padding-top:18px;font-size:15px;font-weight:700;color:#6D28D9">더 알아보기 →</p></a></div></div></section>
+<section style="padding:56px 24px 104px"><div class="reveal" style="max-width:1200px;margin:0 auto;border-radius:32px;background:linear-gradient(135deg,#14532D,#15803D 60%,#22A35A);color:#FFFFFF;padding:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px"><h2 style="margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:900;letter-spacing:-0.025em;line-height:1.3">이번 달 명세서,<br>사진으로 정리해보세요</h2><p style="margin:14px 0 0;font-size:18px;color:#D1FAE5">30일 동안 무료예요. 거래처 등록과 지출 항목 세팅은 본사 담당자가 함께 도와드려요.</p></div>
+<a href="https://www.m4lims.com/payments/plans" target="_blank" rel="noopener" class="ctab" style="background:#FFFFFF;color:#14532D;font-size:18px;font-weight:800;padding:17px 34px;border-radius:999px">30일 무료로 시작하기 →</a>
+</div></section>
+<footer style="background:#0F172A;color:#CBD5E1;padding:56px 24px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px">
+<div style="flex:1 1 360px"><p style="margin:0;font-size:18px;font-weight:800;color:#FFFFFF">메디포랩주식회사</p>
+<p style="margin:12px 0 0;font-size:14px;line-height:1.9;color:#CBD5E1">대표 황훈 · 사업자등록번호 527-81-03063<br>주소 대구광역시 중구 국채보상로143길 67-8, 1층 (동인동3가)<br>전화 053-719-3604 · 이메일 medi4lab@naver.com</p></div>
+<nav aria-label="정책" style="display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;align-content:flex-start">
+<a href="index.html#terms" style="color:#E2E8F0">이용약관</a><a href="index.html#privacy" style="color:#FFFFFF;font-weight:700">개인정보처리방침</a><a href="index.html#refund" style="color:#E2E8F0">환불 규정</a><a href="4labs.html" style="color:#E2E8F0">4Labs 컨설팅</a>
+</nav></div>
+<p style="max-width:1200px;margin:40px auto 0;font-size:13px;color:#94A3B8">© 2026 MEDI4LAB Inc. All rights reserved.</p>
+</footer>
+
+</div>
+</template>
+<template id="tpl-Chat">
+<div style="font-family: 'Pretendard', system-ui, sans-serif; color: #0F172A; word-break: keep-all; line-height: 1.6">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<section role="dialog" aria-label="메디포랩 상담 채팅" style="position: fixed; right: 24px; bottom: 100px; z-index: 60; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 140px)); background: #FFFFFF; border: 1px solid #E3E7EF; border-radius: 24px; box-shadow: 0 24px 60px rgba(15,23,42,0.18); display: flex; flex-direction: column; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #EEF1F6">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FEE500; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg></span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 800">메디포랩 상담</p><p style="margin: 0; font-size: 12px; color: #475569">카카오톡으로 상담원과 바로 연결돼요</p></div>
+<button type="button" onClick="{{ toggle }}" aria-label="상담 채팅 닫기" style="border: 0; background: transparent; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #475569"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; background: #F8FAFC">
+<div style="background: #FFFFFF; border: 1px solid #ECEFF4; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #1E293B">
+<p style="margin: 0; font-weight: 800">안녕하세요, 메디포랩이에요.</p>
+<p style="margin: 6px 0 0">자주 묻는 질문은 아래에서 바로 확인하고, 더 궁금한 점은 카카오톡으로 물어봐 주세요.</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #475569">상담원 연결: 평일 [09:00~18:00] · 주말·공휴일 휴무</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{ q.ask }}" style="cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; color: #3730A3; background: #FFFFFF; border: 1px solid #C7CBF7; border-radius: 999px; padding: 8px 14px; min-height: 36px">{{ q.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="0">
+<div style="{{ m.rowStyle }}"><p style="{{ m.bubbleStyle }}">{{ m.text }}</p></div>
+</sc-for>
+</div>
+<div style="padding: 14px; border-top: 1px solid #EEF1F6; background: #FFFFFF">
+<a href="https://pf.kakao.com/_XXXXXX/chat" target="_blank" rel="noopener" class="kbtn" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 16px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg>카카오톡으로 상담하기</a>
+<p style="margin: 8px 0 0; font-size: 12px; color: #64748B; text-align: center">카카오톡 채널 <b style="color: #334155">메디포랩</b> 채팅방이 새 창으로 열려요</p>
+</div>
+</section>
+</sc-if>
+<button type="button" onClick="{{ toggle }}" aria-label="{{ fabLabel }}" aria-expanded="{{ open }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 61; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #FEE500; color: #191919; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.20); display: inline-flex; align-items: center; justify-content: center">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={};}setState(s){Object.assign(this.state,typeof s==='function'?s(this.state):s);this.__r&&this.__r();}forceUpdate(){this.__r&&this.__r();}}
+(function(){
+const ONE=/^\s*\{\{([^}]+)\}\}\s*$/;
+function get(sc,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},sc);}
+function interp(str,sc){return str.replace(/\{\{([^}]+)\}\}/g,function(m,p){var v=get(sc,p);return v==null?'':v;});}
+function hole(a){var m=a&&a.match(/\{\{([^}]+)\}\}/);return m?m[1]:'';}
+function build(node,sc,out){
+ if(node.nodeType===3){out.appendChild(document.createTextNode(interp(node.nodeValue,sc)));return;}
+ if(node.nodeType!==1)return;
+ var tag=node.tagName.toLowerCase();
+ if(tag==='sc-for'){var list=get(sc,hole(node.getAttribute('list')))||[];var as=node.getAttribute('as');list.forEach(function(it,i){var s=Object.create(sc);s[as]=it;s.$index=i;node.childNodes.forEach(function(c){build(c,s,out);});});return;}
+ if(tag==='sc-if'){if(get(sc,hole(node.getAttribute('value'))))node.childNodes.forEach(function(c){build(c,sc,out);});return;}
+ if(tag==='dc-import'){var name=node.getAttribute('name');var props={};Array.prototype.forEach.call(node.attributes,function(a){if(a.name==='name'||a.name==='hint-size')return;var k=a.name.replace(/-([a-z])/g,function(m,c){return c.toUpperCase();});var m=a.value.match(ONE);props[k]=m?get(sc,m[1]):a.value;});mountChild(name,props);return;}
+ var el=(node.namespaceURI&&node.namespaceURI!=='http://www.w3.org/1999/xhtml')?document.createElementNS(node.namespaceURI,node.localName):document.createElement(node.tagName);var val;
+ Array.prototype.forEach.call(node.attributes,function(a){var n=a.name,m=a.value.match(ONE);
+  if(/^on/.test(n)){var f=m?get(sc,m[1]):null;if(typeof f==='function'){var ev=n.slice(2);if(ev==='change'&&node.getAttribute('type')!=='checkbox')ev='input';el.addEventListener(ev,f);}return;}
+  var v=m?get(sc,m[1]):interp(a.value,sc);
+  if(n==='value'){val=v;return;}
+  if(n==='checked'){el.checked=!!v;if(v)el.setAttribute('checked','');return;}
+  if(v===false&&n.indexOf('aria-')!==0)return;
+  el.setAttribute(n,String(v));});
+ node.childNodes.forEach(function(c){build(c,sc,el);});
+ if(val!==undefined)el.value=val;
+ out.appendChild(el);}
+var mounted={};
+function mount(root,id,Cls,props){var inst=new Cls(props||{});var tpl=document.getElementById(id);
+ inst.__r=function(){var vals=inst.renderVals();var ae=document.activeElement,fid=ae&&ae.id,ss=null;try{ss=ae.selectionStart;}catch(e){}
+  var open=Array.prototype.map.call(root.querySelectorAll('details'),function(d){return d.open;});
+  var frag=document.createDocumentFragment();tpl.content.childNodes.forEach(function(c){build(c,vals,frag);});root.replaceChildren(frag);
+  Array.prototype.forEach.call(root.querySelectorAll('details'),function(d,i){if(i<open.length)d.open=open[i];});
+  if(fid){var f=document.getElementById(fid);if(f&&f!==document.activeElement){f.focus();try{if(ss!=null)f.setSelectionRange(ss,ss);}catch(e){}}}};
+ inst.__r();if(inst.componentDidMount)inst.componentDidMount();return inst;}
+function mountChild(name,props){if(mounted[name])return;mounted[name]=true;setTimeout(function(){var host=document.createElement('div');document.body.appendChild(host);mount(host,'tpl-'+name,window['Comp_'+name],props);},0);}
+window.__mountPage=function(){mount(document.getElementById('app'),'tpl-page',window.Comp_page,{});};
+})();
+</script>
+<script>
+
+class Comp_Chat extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: props.startOpen ?? true, messages: [], draft: '' };
+  }
+  add(q, a) {
+    this.setState({ messages: [...this.state.messages, { who: 'me', text: q }, { who: 'bot', text: a }] });
+  }
+  renderVals() {
+    const answers = [
+      ['요금이 궁금해요', 'IMS는 직원 수에 따라 에센셜 월 99,000원(20명), 프로페셔널 월 199,000원(60명), 비즈니스 월 349,000원(150명)이에요(부가세 별도). 3개월 5%, 6개월 10%, 12개월 20% 할인돼요.'],
+      ['무료 체험은 어떻게 하나요?', '홈페이지 위쪽의 "30일 무료 체험"에서 카드를 등록하면 바로 시작돼요. 30일 안에 해지하면 비용이 들지 않아요.'],
+      ['도입 상담 받고 싶어요', '아래 [카카오톡으로 상담하기]를 눌러 병원 이름과 연락처를 남겨주세요. 메디포랩 담당자가 연락드려요. 직원 등록과 내규 입력도 함께 도와드려요.'],
+      ['사용 가이드 보기', '관리자 가이드와 직원 사용 가이드를 준비하고 있어요. [가이드 링크 연결 예정]']
+    ];
+    const quick = answers.map(([label, a]) => ({ label, ask: () => this.add(label, a) }));
+    const me = 'margin: 0; max-width: 82%; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #4F46E5; color: #FFFFFF';
+    const bot = 'margin: 0; max-width: 88%; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #ECEFF4; color: #1E293B';
+    const messages = this.state.messages.map((m) => ({
+      text: m.text,
+      rowStyle: m.who === 'me' ? 'display: flex; justify-content: flex-end' : 'display: flex; justify-content: flex-start',
+      bubbleStyle: m.who === 'me' ? me : bot
+    }));
+    return {
+      open: this.state.open,
+      closed: !this.state.open,
+      fabLabel: this.state.open ? '상담 창 닫기' : '카카오톡 상담 열기',
+      quick,
+      messages,
+      draft: this.state.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      toggle: () => this.setState({ open: !this.state.open }),
+      send: (e) => {
+        e.preventDefault();
+        const t = this.state.draft.trim();
+        if (!t) return;
+        this.setState({ draft: '', messages: [...this.state.messages, { who: 'me', text: t }, { who: 'bot', text: '남겨주신 내용을 확인했어요. 상담 시간 안에 상담원이 답변드릴게요.' }] });
+      }
+    };
+  }
+}
+
+window.Comp_Chat=Comp_Chat;
+
+class Comp_page extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { x: 0 };
+  }
+  renderVals() {
+    return { chatStart: false };
+  }
+}
+
+window.Comp_page=Comp_page;
+window.__mountPage();
+</script>
+</body>
+</html>

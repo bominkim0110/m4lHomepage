@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDUCATION LAB · 메디포랩 4Labs</title><meta name="description" content="메디포랩은 2018년부터 병의원을 운영해 온 경험으로 병원 운영 프로그램 IMS, 예약 관리 클린플로우, 상담 화면 원페이지 컨설트와 4Labs 병원 컨설팅을 제공해요."><meta property="og:type" content="website"><meta property="og:site_name" content="메디포랩"><meta property="og:title" content="EDUCATION LAB · 메디포랩 4Labs"><meta property="og:description" content="메디포랩은 2018년부터 병의원을 운영해 온 경험으로 병원 운영 프로그램 IMS, 예약 관리 클린플로우, 상담 화면 원페이지 컨설트와 4Labs 병원 컨설팅을 제공해요."><meta property="og:image" content="/assets/og.png"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+/* nav sub-row on hover */
+.dd{display:inline-flex;align-items:center;gap:2px;padding:26px 0;margin:-26px 0}
+.ddb{border:0;background:transparent;padding:6px 4px;margin:-6px 0;color:#94A3B8;cursor:pointer;display:inline-flex;border-radius:6px;transition:transform .2s,color .2s}
+.dd:hover .ddb,.dd:focus-within .ddb{color:#334155;transform:rotate(180deg)}
+.ddp{position:absolute;left:0;right:0;top:100%;z-index:40;background:#FFFFFF;border-top:1px solid #F1F4F8;border-bottom:1px solid #EEF1F6;box-shadow:0 10px 20px rgba(15,23,42,.05);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.dd:hover .ddp,.dd:focus-within .ddp{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease,visibility 0s}
+.ddr{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none;font-size:14px;font-weight:600;white-space:nowrap}
+.ddr a{display:inline-flex;align-items:center;gap:7px;padding:12px 0;color:#64748B;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.ddr a:hover,.ddr a:focus-visible{color:var(--c);border-bottom-color:var(--c)}
+.ddr i{width:8px;height:8px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:reduce){.ddp,.ddb{transition:none}}
+
+@font-face{font-family:'Pretendard';src:url(/assets/fonts/PretendardVariable.woff2) format('woff2-variations'),url(/assets/fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+</style>
+<style>
+body{margin:0;background:#FFFFFF}
+*{box-sizing:border-box}
+a{color:#14213D;text-decoration:none}a:hover{color:#2B3F6B}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #14213D;outline-offset:2px}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.reveal{animation:m4lReveal linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+@keyframes m4lReveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.grow{transform-origin:bottom;animation:m4lGrow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes m4lGrow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,61,.10);border-color:#B9C2D0 !important}
+.cell{transition:background-color .25s ease}.cell:hover{background-color:#F4F6F9}
+.ib{transition:background-color .25s ease}.ib svg{transition:stroke .25s ease}
+.lift:hover .ib,.cell:hover .ib,details[open] .ib{background-color:#14213D !important}.lift:hover .ib svg,.cell:hover .ib svg,details[open] .ib svg{stroke:#FFFFFF}
+.go svg{transition:transform .25s ease}.lift:hover .go svg,.cell:hover .go svg,.go:hover svg{transform:translateX(4px)}
+.btn{transition:background-color .2s ease,transform .2s ease}.btn:hover{background-color:#24365E !important;color:#FFFFFF !important;transform:translateY(-1px)}
+.btnw{transition:background-color .2s ease}.btnw:hover{background-color:#E8ECF3 !important}
+.ghost{transition:border-color .2s ease,background-color .2s ease}.ghost:hover{border-color:#14213D !important;background-color:#F4F6F9}
+details>summary{transition:background-color .2s ease}details>summary:hover{background-color:#F8F9FB}
+.node{transition:transform .25s ease}.node:hover{transform:translateY(-4px)}
+@keyframes tlPulse{0%,30%,100%{transform:none;box-shadow:0 0 0 0 rgba(233,178,0,0)}6%,18%{transform:scale(1.14);box-shadow:0 0 0 10px rgba(233,178,0,.28)}}
+.tln{animation:tlPulse 8s ease-in-out infinite}
+@keyframes agBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes jrPulse{0%,28%,100%{transform:none;box-shadow:0 0 0 0 rgba(0,0,0,0);border-color:#DDE1E7}6%,20%{transform:translateY(-6px);box-shadow:0 18px 36px rgba(20,33,61,.12);border-color:var(--lc)}}
+.jr{animation:jrPulse 6s ease-in-out infinite}
+.pf{position:relative;display:block;border-radius:12px;overflow:hidden;background:#E9EDF3}
+.pf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.pf .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(180deg,rgba(20,33,61,0) 35%,rgba(20,33,61,.82));color:#FFFFFF;opacity:0;transition:opacity .35s ease}
+.pf:hover img{transform:scale(1.06)}.pf:hover .ov{opacity:1}
+.pfline{transition:width .35s ease}.pfc:hover .pfline{width:56px !important}
+@media (prefers-reduced-motion: reduce){.tln,.jr{animation:none}.pf img{transition:none}.pf:hover img{transform:none}}
+@media (prefers-reduced-motion: reduce){.reveal,.grow{animation:none}.lift:hover,.node:hover,.btn:hover{transform:none}.chev,.go svg{transition:none}}
+@media (prefers-reduced-motion: reduce){.chev{transition:none}}
+</style>
+<style>@media (max-width:820px){.tabgrid{grid-template-columns:1fr !important}}@keyframes pcn0{0%,0.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}3.0%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 10px 24px rgba(20,33,61,.22)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.pcn0{animation:pcn0 10s ease-in-out infinite}@keyframes pcn1{0%,17.5%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}20.5%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 10px 24px rgba(20,33,61,.22)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.pcn1{animation:pcn1 10s ease-in-out infinite}@keyframes pcn2{0%,35.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}38.0%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 10px 24px rgba(20,33,61,.22)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.pcn2{animation:pcn2 10s ease-in-out infinite}@keyframes pcn3{0%,52.5%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}55.5%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 10px 24px rgba(20,33,61,.22)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.pcn3{animation:pcn3 10s ease-in-out infinite}@keyframes pcn4{0%,70.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}73.0%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 10px 24px rgba(20,33,61,.22)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.pcn4{animation:pcn4 10s ease-in-out infinite}@keyframes pdot{0%{left:10%;background:#E9B200}17.5%{background:#EE7A2B}35%{background:#D9483B}52.5%{background:#2F9E5B}70%{left:90%;background:#E9B200}92%{left:90%;opacity:1}97%{opacity:0;left:90%}98%{left:10%;opacity:0}100%{left:10%;opacity:1}}.pdot{animation:pdot 10s ease-in-out infinite}@keyframes pfill{0%{width:0}70%,92%{width:80%;opacity:1}98%{opacity:0;width:80%}100%{width:0;opacity:0}}.pfill{animation:pfill 10s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.pdot,.pfill{animation:none}.pdot{display:none}}@keyframes tln0{0%,0.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}3.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln0{animation:tln0 10s ease-in-out infinite}@keyframes tln1{0%,10.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}13.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln1{animation:tln1 10s ease-in-out infinite}@keyframes tln2{0%,20.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}23.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln2{animation:tln2 10s ease-in-out infinite}@keyframes tln3{0%,30.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}33.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln3{animation:tln3 10s ease-in-out infinite}@keyframes tln4{0%,40.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}43.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln4{animation:tln4 10s ease-in-out infinite}@keyframes tln5{0%,50.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}53.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln5{animation:tln5 10s ease-in-out infinite}@keyframes tln6{0%,60.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}63.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln6{animation:tln6 10s ease-in-out infinite}@keyframes tln7{0%,70.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}73.0%,92%{background:#E9B200;border-color:#E9B200;color:#14213D;box-shadow:0 0 0 6px rgba(233,178,0,.18)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln7{animation:tln7 10s ease-in-out infinite}@keyframes tln6{0%,60.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}63.0%,92%{background:#14213D;border-color:#14213D;color:#FFFFFF;box-shadow:0 0 0 6px rgba(20,33,61,.15)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.tln6{animation:tln6 10s ease-in-out infinite}@keyframes tlfill{0%{width:0}70%,92%{width:87.5%;opacity:1}98%{opacity:0;width:87.5%}100%{width:0;opacity:0}}.tlfill{animation:tlfill 10s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tlfill{animation:none;width:87.5%}}@keyframes mjn0{0%,0.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}3.0%,92%{background:#D9483B;border-color:#D9483B;color:#FFFFFF;box-shadow:0 0 0 6px rgba(217,72,59,.15)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.mjn0{animation:mjn0 10s ease-in-out infinite}@keyframes mjn1{0%,23.33%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}26.33%,92%{background:#D9483B;border-color:#D9483B;color:#FFFFFF;box-shadow:0 0 0 6px rgba(217,72,59,.15)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.mjn1{animation:mjn1 10s ease-in-out infinite}@keyframes mjn2{0%,46.67%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}49.67%,92%{background:#D9483B;border-color:#D9483B;color:#FFFFFF;box-shadow:0 0 0 6px rgba(217,72,59,.15)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.mjn2{animation:mjn2 10s ease-in-out infinite}@keyframes mjn3{0%,70.0%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}73.0%,92%{background:#D9483B;border-color:#D9483B;color:#FFFFFF;box-shadow:0 0 0 6px rgba(217,72,59,.15)}98%,100%{background:#FFFFFF;border-color:#DDE1E7;color:#6A7282;box-shadow:none}}.mjn3{animation:mjn3 10s ease-in-out infinite}@keyframes mjf{0%{width:0}70%,92%{width:75%;opacity:1}98%{opacity:0;width:75%}100%{width:0;opacity:0}}.mjf{animation:mjf 10s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.mjf{animation:none;width:75%}}@keyframes bpop{0%,10%,100%{transform:none;border-color:#DDE1E7;box-shadow:0 10px 24px rgba(20,33,61,.05);background:#FFFFFF}3%,7%{transform:scale(1.07) rotate(var(--r));border-color:#2F9E5B;box-shadow:0 22px 44px rgba(47,158,91,.20);background:#F3FBF6}}.bpop{animation:bpop 13.2s ease-in-out infinite}.bpop:hover{animation-play-state:paused}@media (prefers-reduced-motion:reduce){.bpop{animation:none}}.bub{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}.bub:hover{transform:rotate(var(--r)) translateY(-4px);border-color:#2F9E5B;box-shadow:0 16px 32px rgba(47,158,91,.14)}@media (prefers-reduced-motion:reduce){.bub:hover{transform:none}}</style>
+
+
+
+<style>
+body{margin:0}
+.kbtn{transition:transform .2s ease,box-shadow .2s ease}.kbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
+</style>
+
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-page">
+<style>.lift:hover .ib,details[open] .ib{background-color:#2F9E5B !important}.lift:hover .ib svg,details[open] .ib svg{stroke:#FFFFFF !important}.lift:hover{border-color:#2F9E5B66 !important}.tabb:hover{background:#FFFFFF !important}</style><div style="font-family: 'Pretendard', system-ui, sans-serif; color: #1B2333; background: #FFFFFF; word-break: keep-all; line-height: 1.6">
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #EEF1F6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="index.html" aria-label="메디포랩 홈" style="display: flex; align-items: center"><img src="assets/logo.png" alt="MEDI4LAB" style="height: 30px; width: auto; display: block"></a>
+<nav aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 28px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<div class="dd"><a href="ims-leave.html" style="color: #334155">IMS</a><button type="button" class="ddb" aria-label="IMS 하위 메뉴" aria-controls="dd-ims"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-ims"><div class="ddr"><a href="ims-leave.html" style="--c:#15803D">근태·연차</a><a href="ims-staff.html" style="--c:#15803D">직원 관리</a><a href="ims-docs.html" style="--c:#15803D">서류·내규</a><a href="ims-stats.html" style="--c:#15803D">통계·인센티브</a><a href="ims-pl.html" style="--c:#15803D">손익 관리</a><a href="ims-receipt.html" style="--c:#15803D">영수증 AI 분석</a><a href="index.html#ims" style="--c:#15803D;margin-left:auto;color:#15803D">IMS 전체 보기 →</a></div></div></div>
+<div class="dd"><a href="cleanflow.html" style="color: #334155">클린플로우</a><button type="button" class="ddb" aria-label="클린플로우 하위 메뉴" aria-controls="dd-cf"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-cf"><div class="ddr"><a href="cleanflow.html#detail" style="--c:#0369A1">예약 상세·세트 예약</a><a href="cleanflow.html#shortcut" style="--c:#0369A1">단축키</a><a href="cleanflow.html#patient" style="--c:#0369A1">환자 등록</a><a href="cleanflow.html#message" style="--c:#0369A1">문자·알림톡</a><a href="cleanflow.html#hours" style="--c:#0369A1">운영시간·휴무</a><a href="cleanflow.html#insight" style="--c:#0369A1">내원경로 통계</a><a href="cleanflow.html#secure" style="--c:#0369A1">보안·모바일</a><a href="cleanflow.html#top" style="--c:#0369A1;margin-left:auto;color:#0369A1">클린플로우 전체 보기 →</a></div></div></div>
+<a href="index.html#consult" style="color: #334155">원페이지 컨설트</a>
+<a href="index.html#pricing" style="color: #334155">요금제</a>
+<div class="dd"><a href="4labs.html" aria-current="page" style="color: #14213D; font-weight: 800">4Labs 컨설팅</a><button type="button" class="ddb" aria-label="4Labs 컨설팅 하위 메뉴" aria-controls="dd-labs"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="ddp" id="dd-labs"><div class="ddr"><a href="lab-startup.html" style="--c:#E9B200"><i style="background:#E9B200"></i>STARTUP LAB</a><a href="lab-agency.html" style="--c:#EE7A2B"><i style="background:#EE7A2B"></i>AGENCY LAB</a><a href="lab-marketing.html" style="--c:#D9483B"><i style="background:#D9483B"></i>MARKETING LAB</a><a href="lab-education.html" style="--c:#2F9E5B"><i style="background:#2F9E5B"></i>EDUCATION LAB</a><a href="4labs.html" style="--c:#14213D;margin-left:auto;color:#14213D">4Labs 소개 보기 →</a></div></div></div>
+<a href="index.html#faq" style="color: #334155">자주 묻는 질문</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px">
+<a href="https://www.m4lims.com/login" target="_blank" rel="noopener" style="color: #334155; font-size: 15px; font-weight: 500; padding: 10px 14px">로그인</a>
+<a href="4labs.html#contact" class="btn" style="color: #FFFFFF; background: #14213D; font-size: 15px; font-weight: 700; padding: 11px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">컨설팅 문의</a>
+</div></div>
+</header><nav aria-label="현재 위치" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 0; font-size: 14px; color: #6A7282"><a href="4labs.html" style="color: #6A7282">4Labs</a> <span aria-hidden="true">/</span> <span style="color: #1B2333">EDUCATION LAB</span></nav>
+<section style="padding: 72px 32px 96px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px">
+<div style="flex: 1 1 600px; min-width: 0">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #1B2333"><span class="grow" style="display: inline-flex; animation-delay: .1s"><span aria-hidden="true" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #2F9E5B; flex: none"></span></span>EDUCATION LAB <span style="color: #6A7282; font-weight: 400">의료 조직 전문 교육 연구소</span></p>
+<h1 style="margin: 22px 0 0; font-size: clamp(38px, 5vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.16; color: #14213D">“그거 안 배웠는데요”<br>이 말이 사라지는 병원</h1>
+<p style="margin: 24px 0 0; font-size: 18px; line-height: 1.8; color: #4A5565; max-width: 620px">직군별 실무 교육으로 누가 일해도 같은 품질이 나오게 만듭니다. 원장 한 명의 역량이 아니라, 직원 모두의 역량으로 병원이 성장합니다.</p>
+</div>
+<a href="4labs.html#contact" class="btn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 6px; background: #14213D; color: #FFFFFF; font-size: 16px; font-weight: 600">교육 상담 신청</a>
+</div>
+</section><section style="padding: 112px 32px; background: #FFFFFF; border-top: 1px solid #DDE1E7;"><div style="max-width: 1200px; margin: 0 auto"><h2 style="margin: 0; font-size: clamp(28px, 2.9vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; color: #14213D">메디포랩 교육은 이렇게 다릅니다</h2><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4A5565; max-width: 640px">직군별 업무가 표준화되고 현장 역량이 쌓일 때 환자 경험과 매출이 함께 올라갑니다.</p><div class="reveal" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px"><div class="lift" style="padding: 28px; border: 1px solid #DDE1E7; border-top: 3px solid #2F9E5B; border-radius: 14px; background: #FFFFFF"><span style="width: 48px; height: 48px; border-radius: 12px; background: #E7F5EC; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><p style="margin: 16px 0 0; font-size: 17px; font-weight: 600; color: #14213D">교육은 현장에서</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #4A5565">이론 강의가 아니라 우리 병원 동선과 실제 상황으로 연습해요</p></div><div class="lift" style="padding: 28px; border: 1px solid #DDE1E7; border-top: 3px solid #2F9E5B; border-radius: 14px; background: #FFFFFF"><span style="width: 48px; height: 48px; border-radius: 12px; background: #E7F5EC; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.6-3.7-5.5"/></svg></span><p style="margin: 16px 0 0; font-size: 17px; font-weight: 600; color: #14213D">직군별로 따로</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #4A5565">간호·원무·상담·치료사, 직군마다 필요한 것만 배워요</p></div><div class="lift" style="padding: 28px; border: 1px solid #DDE1E7; border-top: 3px solid #2F9E5B; border-radius: 14px; background: #FFFFFF"><span style="width: 48px; height: 48px; border-radius: 12px; background: #E7F5EC; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F7A45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><p style="margin: 16px 0 0; font-size: 17px; font-weight: 600; color: #14213D">끝나고 남는 것</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #4A5565">매뉴얼·체크리스트·스크립트가 병원에 그대로 남아요</p></div></div></div></section><section style="padding: 112px 32px; background: #F4F6F9;"><div style="max-width: 1200px; margin: 0 auto"><h2 style="margin: 0; font-size: clamp(28px, 2.9vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; color: #14213D">혹시 우리 병원에서도 이런 말, 들리시나요?</h2><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4A5565; max-width: 640px">현장에서 가장 많이 듣는 말들이에요. 하나라도 해당된다면 교육이 필요한 신호입니다.</p><div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px"><div class="bub bpop" style="--r: -1.2deg; animation-delay: 5.5s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“직원마다 대답이 달라요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>실무 표준화 교육으로</p></div><div class="bub bpop" style="--r: 0.8deg; animation-delay: 0.0s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“신입이 2주 만에 그만뒀어요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>실무 표준화 교육으로</p></div><div class="bub bpop" style="--r: -0.4deg; animation-delay: 9.9s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“그거 제 일 아닌데요?”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>실무 표준화 교육으로</p></div><div class="bub bpop" style="--r: 1.1deg; animation-delay: 3.3000000000000003s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“이번 달도 삭감이 나왔대요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>행정 관리자 교육으로</p></div><div class="bub bpop" style="--r: -1.2deg; animation-delay: 12.100000000000001s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“실장님 휴가 가면 아무도 몰라요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>행정 관리자 교육으로</p></div><div class="bub bpop" style="--r: 0.8deg; animation-delay: 7.700000000000001s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“매출이 왜 줄었는지 설명을 못 해요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>행정 관리자 교육으로</p></div><div class="bub bpop" style="--r: -0.4deg; animation-delay: 1.1s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“치료사마다 환자 반응이 달라요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>전문 치료사 교육으로</p></div><div class="bub bpop" style="--r: 1.1deg; animation-delay: 11.0s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“상담은 잘했는데 다시 안 오세요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>전문 치료사 교육으로</p></div><div class="bub bpop" style="--r: -1.2deg; animation-delay: 4.4s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“기계 세팅을 다들 다르게 해요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>전문 치료사 교육으로</p></div><div class="bub bpop" style="--r: 0.8deg; animation-delay: 8.8s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“인계가 또 빠졌어요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>직군별 맞춤 교육으로</p></div><div class="bub bpop" style="--r: -0.4deg; animation-delay: 2.2s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“설명을 못 들었다는 민원이 와요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>직군별 맞춤 교육으로</p></div><div class="bub bpop" style="--r: 1.1deg; animation-delay: 6.6000000000000005s; position: relative; padding: 26px 26px 22px; background: #FFFFFF; border: 1px solid #DDE1E7; border-radius: 18px 18px 18px 4px; box-shadow: 0 10px 24px rgba(20,33,61,.05)"><p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.5; color: #14213D">“데스크만 계속 야근해요”</p><p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #1F7A45"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F9E5B; flex: none"></span>직군별 맞춤 교육으로</p></div></div></div></section><section style="padding: 112px 32px; background: #FFFFFF; border-top: 1px solid #DDE1E7;"><div style="max-width: 1200px; margin: 0 auto"><h2 style="margin: 0; font-size: clamp(28px, 2.9vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; color: #14213D">그 말, 이 교육으로 해결합니다</h2><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4A5565; max-width: 640px">분야를 누르면 고민별 추천 교육을 볼 수 있어요.</p><div class="tabgrid" style="display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 28px; margin-top: 48px; align-items: start">
+<div role="tablist" aria-label="교육 분야" style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" class="tabb" style="{{ t.style }}"><span style="{{ t.numStyle }}">{{ t.num }}</span><span style="min-width: 0"><span style="display: block; font-size: 19px; font-weight: 700; color: #14213D">{{ t.label }}</span><span style="display: block; margin-top: 3px; font-size: 15px; color: #6A7282">{{ t.sub }}</span></span></button></sc-for></div>
+<div role="tabpanel" style="background: #FFFFFF; border: 1px solid #DDE1E7; border-top: 4px solid #2F9E5B; border-radius: 20px; padding: clamp(28px,3.6vw,52px); min-height: 460px; box-shadow: 0 18px 40px rgba(20,33,61,.06)">
+<p style="margin: 0; display: inline-flex; font-size: 13px; font-weight: 700; color: #2F9E5B; background: #E7F5EC; border-radius: 999px; padding: 5px 12px">{{ cur.kicker }}</p>
+<h3 style="margin: 18px 0 0; font-size: clamp(26px,2.8vw,36px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.35; color: #14213D">{{ cur.title }}</h3>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.75; color: #4A5565">{{ cur.desc }}</p>
+<ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px"><sc-for list="{{ cur.points }}" as="pt" hint-placeholder-count="4"><li style="display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: #E7F5EC; border-radius: 14px; font-size: 16px; line-height: 1.55; color: #1B2333"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #2F9E5B; display: inline-flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12l5 5L20 7"/></svg></span><span>{{ pt }}</span></li></sc-for></ul>
+</div></div></div></section><section style="padding: 96px 32px; background: #14213D">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p class="reveal" style="margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.45; color: #FFFFFF; max-width: 700px">교육을 시키는 병원과 성장하는 병원은 다릅니다.</p>
+<a href="4labs.html#contact" class="btnw" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 6px; background: #FFFFFF; color: #14213D; font-size: 16px; font-weight: 600">교육 상담 신청</a>
+</div>
+</section>
+<section style="padding: 72px 32px">
+<div style="max-width: 1200px; margin: 0 auto">
+<p style="margin: 0 0 18px; font-size: 15px; font-weight: 600; color: #6A7282">다른 연구소 보기</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px"><a href="lab-startup.html" class="lift" style="display: flex; align-items: center; gap: 14px; padding: 22px 24px; border: 1px solid #DDE1E7; border-radius: 10px; color: #1B2333"><span style="display: inline-flex; align-items: flex-end; height: 22px"><span aria-hidden="true" style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #E9B200; flex: none"></span></span><span><span style="display: block; font-size: 16px; font-weight: 600; color: #14213D">STARTUP LAB</span><span style="display: block; font-size: 13px; color: #6A7282">개원 전략 연구소</span></span></a><a href="lab-agency.html" class="lift" style="display: flex; align-items: center; gap: 14px; padding: 22px 24px; border: 1px solid #DDE1E7; border-radius: 10px; color: #1B2333"><span style="display: inline-flex; align-items: flex-end; height: 22px"><span aria-hidden="true" style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #EE7A2B; flex: none"></span></span><span><span style="display: block; font-size: 16px; font-weight: 600; color: #14213D">AGENCY LAB</span><span style="display: block; font-size: 13px; color: #6A7282">운영·인력 연구소</span></span></a><a href="lab-marketing.html" class="lift" style="display: flex; align-items: center; gap: 14px; padding: 22px 24px; border: 1px solid #DDE1E7; border-radius: 10px; color: #1B2333"><span style="display: inline-flex; align-items: flex-end; height: 22px"><span aria-hidden="true" style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #D9483B; flex: none"></span></span><span><span style="display: block; font-size: 16px; font-weight: 600; color: #14213D">MARKETING LAB</span><span style="display: block; font-size: 13px; color: #6A7282">브랜딩·콘텐츠 연구소</span></span></a></div>
+</div>
+</section><footer style="background: #0F1A30; color: #AEB8CA; padding: 48px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; line-height: 1.9">
+<p style="margin: 0"><span style="color: #FFFFFF; font-weight: 600">메디포랩주식회사</span><br>대표 황훈 · 사업자등록번호 527-81-03063<br>대구광역시 중구 국채보상로143길 67-8, 1층 (동인동3가) · 053-719-3604 · medi4lab@naver.com</p>
+<nav aria-label="정책" style="display: flex; flex-wrap: wrap; gap: 6px 24px; align-content: flex-start"><a href="https://www.m4lims.com/clause" target="_blank" rel="noopener" style="color: #D5DCE8">이용약관</a><a href="https://www.m4lims.com/privacy" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 600">개인정보처리방침</a></nav>
+</div>
+<p style="max-width: 1200px; margin: 28px auto 0; font-size: 13px; color: #8A95AA">© 2026 MEDI4LAB Inc.</p>
+</footer>
+</div>
+</template>
+<template id="tpl-Chat">
+<div style="font-family: 'Pretendard', system-ui, sans-serif; color: #0F172A; word-break: keep-all; line-height: 1.6">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<section role="dialog" aria-label="메디포랩 상담 채팅" style="position: fixed; right: 24px; bottom: 100px; z-index: 60; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 140px)); background: #FFFFFF; border: 1px solid #E3E7EF; border-radius: 24px; box-shadow: 0 24px 60px rgba(15,23,42,0.18); display: flex; flex-direction: column; overflow: hidden">
+<header style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #EEF1F6">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #FEE500; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg></span>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 800">메디포랩 상담</p><p style="margin: 0; font-size: 12px; color: #475569">카카오톡으로 상담원과 바로 연결돼요</p></div>
+<button type="button" onClick="{{ toggle }}" aria-label="상담 채팅 닫기" style="border: 0; background: transparent; cursor: pointer; width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #475569"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+<div style="flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; background: #F8FAFC">
+<div style="background: #FFFFFF; border: 1px solid #ECEFF4; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #1E293B">
+<p style="margin: 0; font-weight: 800">안녕하세요, 메디포랩이에요.</p>
+<p style="margin: 6px 0 0">자주 묻는 질문은 아래에서 바로 확인하고, 더 궁금한 점은 카카오톡으로 물어봐 주세요.</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #475569">상담원 연결: 평일 [09:00~18:00] · 주말·공휴일 휴무</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+<button type="button" onClick="{{ q.ask }}" style="cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; color: #3730A3; background: #FFFFFF; border: 1px solid #C7CBF7; border-radius: 999px; padding: 8px 14px; min-height: 36px">{{ q.label }}</button>
+</sc-for>
+</div>
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="0">
+<div style="{{ m.rowStyle }}"><p style="{{ m.bubbleStyle }}">{{ m.text }}</p></div>
+</sc-for>
+</div>
+<div style="padding: 14px; border-top: 1px solid #EEF1F6; background: #FFFFFF">
+<a href="https://pf.kakao.com/_XXXXXX/chat" target="_blank" rel="noopener" class="kbtn" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 16px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg>카카오톡으로 상담하기</a>
+<p style="margin: 8px 0 0; font-size: 12px; color: #64748B; text-align: center">카카오톡 채널 <b style="color: #334155">메디포랩</b> 채팅방이 새 창으로 열려요</p>
+</div>
+</section>
+</sc-if>
+<button type="button" onClick="{{ toggle }}" aria-label="{{ fabLabel }}" aria-expanded="{{ open }}" style="position: fixed; right: 24px; bottom: 24px; z-index: 61; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #FEE500; color: #191919; cursor: pointer; box-shadow: 0 12px 28px rgba(0,0,0,0.20); display: inline-flex; align-items: center; justify-content: center">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg></sc-if>
+</button>
+</div>
+</template>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={};}setState(s){Object.assign(this.state,typeof s==='function'?s(this.state):s);this.__r&&this.__r();}forceUpdate(){this.__r&&this.__r();}}
+(function(){
+const ONE=/^\s*\{\{([^}]+)\}\}\s*$/;
+function get(sc,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;return p.split('.').reduce(function(o,k){return o==null?undefined:o[k];},sc);}
+function interp(str,sc){return str.replace(/\{\{([^}]+)\}\}/g,function(m,p){var v=get(sc,p);return v==null?'':v;});}
+function hole(a){var m=a&&a.match(/\{\{([^}]+)\}\}/);return m?m[1]:'';}
+function build(node,sc,out){
+ if(node.nodeType===3){out.appendChild(document.createTextNode(interp(node.nodeValue,sc)));return;}
+ if(node.nodeType!==1)return;
+ var tag=node.tagName.toLowerCase();
+ if(tag==='sc-for'){var list=get(sc,hole(node.getAttribute('list')))||[];var as=node.getAttribute('as');list.forEach(function(it,i){var s=Object.create(sc);s[as]=it;s.$index=i;node.childNodes.forEach(function(c){build(c,s,out);});});return;}
+ if(tag==='sc-if'){if(get(sc,hole(node.getAttribute('value'))))node.childNodes.forEach(function(c){build(c,sc,out);});return;}
+ if(tag==='dc-import'){var name=node.getAttribute('name');var props={};Array.prototype.forEach.call(node.attributes,function(a){if(a.name==='name'||a.name==='hint-size')return;var k=a.name.replace(/-([a-z])/g,function(m,c){return c.toUpperCase();});var m=a.value.match(ONE);props[k]=m?get(sc,m[1]):a.value;});mountChild(name,props);return;}
+ var el=(node.namespaceURI&&node.namespaceURI!=='http://www.w3.org/1999/xhtml')?document.createElementNS(node.namespaceURI,node.localName):document.createElement(node.tagName);var val;
+ Array.prototype.forEach.call(node.attributes,function(a){var n=a.name,m=a.value.match(ONE);
+  if(/^on/.test(n)){var f=m?get(sc,m[1]):null;if(typeof f==='function'){var ev=n.slice(2);if(ev==='change'&&node.getAttribute('type')!=='checkbox')ev='input';el.addEventListener(ev,f);}return;}
+  var v=m?get(sc,m[1]):interp(a.value,sc);
+  if(n==='value'){val=v;return;}
+  if(n==='checked'){el.checked=!!v;if(v)el.setAttribute('checked','');return;}
+  if(v===false&&n.indexOf('aria-')!==0)return;
+  el.setAttribute(n,String(v));});
+ node.childNodes.forEach(function(c){build(c,sc,el);});
+ if(val!==undefined)el.value=val;
+ out.appendChild(el);}
+var mounted={};
+function mount(root,id,Cls,props){var inst=new Cls(props||{});var tpl=document.getElementById(id);
+ inst.__r=function(){var vals=inst.renderVals();var ae=document.activeElement,fid=ae&&ae.id,ss=null;try{ss=ae.selectionStart;}catch(e){}
+  var open=Array.prototype.map.call(root.querySelectorAll('details'),function(d){return d.open;});
+  var frag=document.createDocumentFragment();tpl.content.childNodes.forEach(function(c){build(c,vals,frag);});root.replaceChildren(frag);
+  Array.prototype.forEach.call(root.querySelectorAll('details'),function(d,i){if(i<open.length)d.open=open[i];});
+  if(fid){var f=document.getElementById(fid);if(f&&f!==document.activeElement){f.focus();try{if(ss!=null)f.setSelectionRange(ss,ss);}catch(e){}}}};
+ inst.__r();if(inst.componentDidMount)inst.componentDidMount();return inst;}
+function mountChild(name,props){if(mounted[name])return;mounted[name]=true;setTimeout(function(){var host=document.createElement('div');document.body.appendChild(host);mount(host,'tpl-'+name,window['Comp_'+name],props);},0);}
+window.__mountPage=function(){mount(document.getElementById('app'),'tpl-page',window.Comp_page,{});};
+})();
+</script>
+<script>
+
+class Comp_Chat extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: props.startOpen ?? true, messages: [], draft: '' };
+  }
+  add(q, a) {
+    this.setState({ messages: [...this.state.messages, { who: 'me', text: q }, { who: 'bot', text: a }] });
+  }
+  renderVals() {
+    const answers = [
+      ['요금이 궁금해요', 'IMS는 직원 수에 따라 에센셜 월 99,000원(20명), 프로페셔널 월 199,000원(60명), 비즈니스 월 349,000원(150명)이에요(부가세 별도). 3개월 5%, 6개월 10%, 12개월 20% 할인돼요.'],
+      ['무료 체험은 어떻게 하나요?', '홈페이지 위쪽의 "30일 무료 체험"에서 카드를 등록하면 바로 시작돼요. 30일 안에 해지하면 비용이 들지 않아요.'],
+      ['도입 상담 받고 싶어요', '아래 [카카오톡으로 상담하기]를 눌러 병원 이름과 연락처를 남겨주세요. 메디포랩 담당자가 연락드려요. 직원 등록과 내규 입력도 함께 도와드려요.'],
+      ['사용 가이드 보기', '관리자 가이드와 직원 사용 가이드를 준비하고 있어요. [가이드 링크 연결 예정]']
+    ];
+    const quick = answers.map(([label, a]) => ({ label, ask: () => this.add(label, a) }));
+    const me = 'margin: 0; max-width: 82%; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #4F46E5; color: #FFFFFF';
+    const bot = 'margin: 0; max-width: 88%; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #ECEFF4; color: #1E293B';
+    const messages = this.state.messages.map((m) => ({
+      text: m.text,
+      rowStyle: m.who === 'me' ? 'display: flex; justify-content: flex-end' : 'display: flex; justify-content: flex-start',
+      bubbleStyle: m.who === 'me' ? me : bot
+    }));
+    return {
+      open: this.state.open,
+      closed: !this.state.open,
+      fabLabel: this.state.open ? '상담 창 닫기' : '카카오톡 상담 열기',
+      quick,
+      messages,
+      draft: this.state.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      toggle: () => this.setState({ open: !this.state.open }),
+      send: (e) => {
+        e.preventDefault();
+        const t = this.state.draft.trim();
+        if (!t) return;
+        this.setState({ draft: '', messages: [...this.state.messages, { who: 'me', text: t }, { who: 'bot', text: '남겨주신 내용을 확인했어요. 상담 시간 안에 상담원이 답변드릴게요.' }] });
+      }
+    };
+  }
+}
+
+window.Comp_Chat=Comp_Chat;
+
+class Comp_page extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0 };
+  }
+  renderVals() {
+    const D = [{"label": "실무 표준화", "sub": "응대 · 온보딩 · 업무 흐름", "kicker": "01 · 실무 표준화", "title": "누가 응대해도, 같은 품질이 나오게", "desc": "친절을 감각이 아닌 기준으로 만들어요. 상황별 스크립트와 체크리스트로 직원마다 달랐던 응대를 맞춥니다.", "points": ["“직원마다 대답이 달라요” → 상황별 응대 스크립트(문의·예약·결제·클레임)", "“신입이 2주 만에 그만뒀어요” → 첫 2주 온보딩 루틴과 업무별 퀵가이드", "“그거 제 일 아닌데요?” → 동선·업무 분장 표준화와 단계별 체크포인트"]}, {"label": "행정 관리자", "sub": "청구 · 운영 · 지표", "kicker": "02 · 행정 관리자", "title": "실장 한 명이 빠져도, 병원은 돌아가게", "desc": "관리자의 일을 사람이 아닌 구조에 남겨요. 청구부터 운영 루틴, 숫자 보는 법까지 실무로 익힙니다.", "points": ["“이번 달도 삭감이 나왔대요” → 삭감 유형별 원인 분석과 예방 체크리스트", "“실장님 휴가 가면 아무도 몰라요” → 관리자 역할·권한·보고 체계와 주간·월간 루틴", "“매출이 왜 줄었는지 설명을 못 해요” → 핵심 지표 정의와 월간 개선 액션 설계"]}, {"label": "전문 치료사", "sub": "임상 · 상담 · 기계치료", "kicker": "03 · 전문 치료사", "title": "치료 결과가 재방문으로 이어지게", "desc": "치료사마다 다르던 루틴을 레벨별로 맞추고, 설명과 상담까지 치료의 일부로 훈련해요.", "points": ["“치료사마다 환자 반응이 달라요” → 평가→치료→설명→기록 루틴과 레벨별 케이스 리뷰", "“상담은 잘했는데 다시 안 오세요” → 근거·목표·계획으로 신뢰를 만드는 설명 구조", "“기계 세팅을 다들 다르게 해요” → 적응증·금기·세팅 표준 프로토콜과 안전 체크리스트"]}, {"label": "직군별 맞춤", "sub": "우리 병원 문제로 만든 커리큘럼", "kicker": "04 · 직군별 맞춤", "title": "우리 병원의 문제로, 우리 병원만의 교육", "desc": "직군·업무·환자 흐름을 진단해 커리큘럼을 만들고, 현장 실행까지 연결해요.", "points": ["“인계가 또 빠졌어요” → 인계·콜·오더 표준 문장과 상황별 시나리오", "“설명을 못 들었다는 민원이 와요” → 대기·비용·치료 과정 안내 스크립트", "“데스크만 계속 야근해요” → 직군별 역할 재정의와 병목 제거 SOP"]}];
+    const t = this.state.t;
+    const base = 'display:flex;gap:16px;align-items:center;width:100%;text-align:left;cursor:pointer;font-family:inherit;padding:22px 22px;border-radius:16px;transition:all .25s;';
+    const on = base+'background:#FFFFFF;border:1px solid #2F9E5B;box-shadow:0 12px 28px rgba(20,33,61,.08)';
+    const off = base+'background:transparent;border:1px solid transparent';
+    const nOn = 'flex:none;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#2F9E5B;color:#FFFFFF';
+    const nOff = 'flex:none;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#FFFFFF;border:1px solid #DDE1E7;color:#6A7282';
+    return { chatStart: false, cur: D[t], tabs: D.map((d, i) => ({ label: d.label, sub: d.sub, num: String(i+1).padStart(2,'0'), on: i===t, style: i===t?on:off, numStyle: i===t?nOn:nOff, pick: () => this.setState({ t: i }) })) };
+  }
+}
+
+window.Comp_page=Comp_page;
+window.__mountPage();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/about.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/about",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/labs-startup.html",
+   "destination": "/lab-startup",
+   "permanent": true
+  },
+  {
+   "source": "/labs-startup",
+   "destination": "/lab-startup",
+   "permanent": true
+  },
+  {
+   "source": "/labs-agency.html",
+   "destination": "/lab-agency",
+   "permanent": true
+  },
+  {
+   "source": "/labs-agency",
+   "destination": "/lab-agency",
+   "permanent": true
+  },
+  {
+   "source": "/labs-marketing.html",
+   "destination": "/lab-marketing",
+   "permanent": true
+  },
+  {
+   "source": "/labs-marketing",
+   "destination": "/lab-marketing",
+   "permanent": true
+  },
+  {
+   "source": "/labs-education.html",
+   "destination": "/lab-education",
+   "permanent": true
+  },
+  {
+   "source": "/labs-education",
+   "destination": "/lab-education",
+   "permanent": true
+  },
+  {
+   "source": "/labs.html",
+   "destination": "/4labs",
+   "permanent": true
+  },
+  {
+   "source": "/labs",
+   "destination": "/4labs",
+   "permanent": true
+  }
+ ]
+}
