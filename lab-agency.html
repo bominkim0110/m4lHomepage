@@ -131,7 +131,7 @@ body{margin:0}
 <nav aria-label="정책" style="display: flex; flex-wrap: wrap; gap: 6px 24px; align-content: flex-start"><a href="https://www.m4lims.com/clause" target="_blank" rel="noopener" style="color: #D5DCE8">이용약관</a><a href="https://www.m4lims.com/privacy" target="_blank" rel="noopener" style="color: #FFFFFF; font-weight: 600">개인정보처리방침</a></nav>
 </div>
 <p style="max-width: 1200px; margin: 28px auto 0; font-size: 13px; color: #8A95AA">© 2026 MEDI4LAB Inc.</p>
-</footer>
+</footer><dc-import name="Chat" start-open="{{ chatStart }}" hint-size="1px,1px"></dc-import>
 </div>
 </template>
 <template id="tpl-Chat">
@@ -147,7 +147,7 @@ body{margin:0}
 <div style="background: #FFFFFF; border: 1px solid #ECEFF4; border-radius: 16px; padding: 14px 16px; font-size: 14px; color: #1E293B">
 <p style="margin: 0; font-weight: 800">안녕하세요, 메디포랩이에요.</p>
 <p style="margin: 6px 0 0">자주 묻는 질문은 아래에서 바로 확인하고, 더 궁금한 점은 카카오톡으로 물어봐 주세요.</p>
-<p style="margin: 8px 0 0; font-size: 13px; color: #475569">상담원 연결: 평일 [09:00~18:00] · 주말·공휴일 휴무</p>
+<p style="margin: 8px 0 0; font-size: 13px; color: #475569">상담원 연결: 평일 업무시간 · 주말·공휴일 휴무</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
@@ -159,7 +159,7 @@ body{margin:0}
 </sc-for>
 </div>
 <div style="padding: 14px; border-top: 1px solid #EEF1F6; background: #FFFFFF">
-<a href="https://pf.kakao.com/_XXXXXX/chat" target="_blank" rel="noopener" class="kbtn" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 16px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg>카카오톡으로 상담하기</a>
+<a href="https://pf.kakao.com/_jbIxln/chat" target="_blank" rel="noopener" class="kbtn" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; background: #FEE500; color: #191919; font-size: 16px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3.5c-5.25 0-9.5 3.33-9.5 7.44 0 2.66 1.78 4.99 4.46 6.31l-.93 3.42c-.08.3.26.54.52.37l4.06-2.7c.46.05.92.08 1.39.08 5.25 0 9.5-3.33 9.5-7.48S17.25 3.5 12 3.5z"/></svg>카카오톡으로 상담하기</a>
 <p style="margin: 8px 0 0; font-size: 12px; color: #64748B; text-align: center">카카오톡 채널 <b style="color: #334155">메디포랩</b> 채팅방이 새 창으로 열려요</p>
 </div>
 </section>
@@ -220,9 +220,9 @@ class Comp_Chat extends DCLogic {
   renderVals() {
     const answers = [
       ['요금이 궁금해요', 'IMS는 직원 수에 따라 에센셜 월 99,000원(20명), 프로페셔널 월 199,000원(60명), 비즈니스 월 349,000원(150명)이에요(부가세 별도). 3개월 5%, 6개월 10%, 12개월 20% 할인돼요.'],
-      ['무료 체험은 어떻게 하나요?', '홈페이지 위쪽의 "30일 무료 체험"에서 카드를 등록하면 바로 시작돼요. 30일 안에 해지하면 비용이 들지 않아요.'],
+      ['무료 체험은 어떻게 하나요?', '홈페이지 위쪽의 "30일 무료 체험"을 누르면 IMS 요금제 페이지로 이동해요. 거기서 가입하고 바로 시작할 수 있어요.'],
       ['도입 상담 받고 싶어요', '아래 [카카오톡으로 상담하기]를 눌러 병원 이름과 연락처를 남겨주세요. 메디포랩 담당자가 연락드려요. 직원 등록과 내규 입력도 함께 도와드려요.'],
-      ['사용 가이드 보기', '관리자 가이드와 직원 사용 가이드를 준비하고 있어요. [가이드 링크 연결 예정]']
+      ['사용 가이드 보기', 'IMS 사용 설명서는 m4lims.com/manual 에서 볼 수 있어요. 더 궁금한 점은 카카오톡으로 물어봐 주세요.']
     ];
     const quick = answers.map(([label, a]) => ({ label, ask: () => this.add(label, a) }));
     const me = 'margin: 0; max-width: 82%; font-size: 14px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #4F46E5; color: #FFFFFF';
