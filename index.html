@@ -350,10 +350,12 @@ body{margin:0}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 40px">
 <div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">치료별 한 장 상담 화면</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">치료 사진과 영상, 어떤 치료인지, 어떤 통증에 고려하는지를 한 화면에 담았어요.</p></div>
 <div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">보험 기준과 자주 묻는 질문</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">“비용은 얼마예요?”, “보험 되나요?” 같은 질문의 답을 버튼 하나로 보여줘요.</p></div>
-<div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">우리 병원 이름과 색으로</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">병원 로고와 대표색이 상담 화면에 자동으로 입혀지고, 사용하는 주사 제품도 따로 보여줘요.</p></div>
+<div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">우리 병원 이름과 색으로</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">병원 로고와 대표색이 상담 화면에 자동으로 입혀져요.</p></div>
 <div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">자동 대기화면</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">조작이 없으면 병원 홍보 영상으로 바뀌어 대기실 모니터로도 쓸 수 있어요.</p></div>
 <div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">본사가 알아서 최신으로</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">보험 기준이나 치료 내용이 바뀌면 메디포랩이 수정하고, 병원에는 업데이트 알림이 떠요.</p></div>
 <div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">승인된 기기에서만</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">본사가 승인한 상담실 기기에서만 열려서 자료가 밖으로 새지 않아요.</p></div>
+<div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">직원 참고로 막힘 없이</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">직원 참고 칸에서 급여 기준과 제품 설명을 바로 볼 수 있어요. 신규 직원이 와도 "잘 모르겠어요"라는 말이 나가지 않아요.</p></div>
+<div class="hvr" style="background: #FFF6F6; border-radius: 20px; padding: 26px"><p style="margin: 0; font-size: 18px; font-weight: 800">실제 쓰는 제품 사진으로</p><p style="margin: 8px 0 0; font-size: 15px; color: #475569">병원에서 실제로 쓰는 제품 사진을 넣어 환자가 더 쉽게 이해해요. 사진 교체도 간단해요.</p></div>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; margin-top: 88px">
@@ -368,8 +370,8 @@ body{margin:0}
 </div>
 </div>
 <div style="flex: 1.3 1 520px; min-width: 0">
-<div style="border-radius: 18px; overflow: hidden; border: 1px solid #E3E7EF; box-shadow: 0 20px 44px rgba(15,23,42,0.08)"><img src="assets/consult-cryo.png" alt="원페이지 컨설트 신장분사 화면: 치료 사진, 치료 설명, 고려할 수 있는 통증 부위" style="width: 100%; height: auto; display: block"></div>
-<p style="margin: 12px 0 0; font-size: 14px; color: #64748B">정형외과·통증의학과 예시 화면 · 신장분사 (CRYO)</p>
+<div style="border-radius: 18px; overflow: hidden; border: 1px solid #E3E7EF; box-shadow: 0 20px 44px rgba(15,23,42,0.08)"><img src="assets/consult-eswt2.png" alt="원페이지 컨설트 체외충격파 화면: 치료 사진, 치료 설명, 고려할 수 있는 통증 부위" style="width: 100%; height: auto; display: block"></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #64748B">정형외과·통증의학과 예시 화면 · 체외충격파 (ESWT)</p>
 </div>
 </div>
 </div>
@@ -589,7 +591,7 @@ window.Comp_Chat=Comp_Chat;
 class Comp_page extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { period: 1, spec: 'derm' };
+    this.state = { period: 1, spec: 'ortho' };
   }
   heroGo(i) {
     this.hi = i;
@@ -636,9 +638,9 @@ class Comp_page extends DCLogic {
     const on = 'border: 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 11px 22px; min-height: 44px; border-radius: 999px; background: #0F172A; color: #FFFFFF';
     const off = 'border: 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 11px 22px; min-height: 44px; border-radius: 999px; background: transparent; color: #334155';
     const specBase = [
+      { id: 'ortho', label: '정형외과·통증의학과', img: 'assets/consult-collagen.png', alt: '원페이지 컨설트 정형외과 예시: 콜라겐재생주사 상담 화면. 사용 제품 사진, 치료 과정 그림, 치료 설명, 고려할 수 있는 통증 부위', caption: '메디포랩의원 예시 화면 · 콜라겐재생주사' },
       { id: 'derm', label: '피부과', img: 'assets/consult-skinbooster.png', alt: '원페이지 컨설트 피부과 예시: 스킨부스터 상담 화면', caption: '메디포랩의원 예시 화면 · 스킨부스터 (사진 칸은 병원 사진으로 채워요)' },
-      { id: 'im', label: '내과', img: 'assets/consult-internal.png', alt: '원페이지 컨설트 내과 예시: 위·대장 내시경 상담 화면', caption: '메디포랩의원 예시 화면 · 위·대장 내시경 (사진 칸은 병원 사진으로 채워요)' },
-      { id: 'ortho', label: '정형외과·통증의학과', img: 'assets/consult-eswt.png', alt: '원페이지 컨설트 정형외과 예시: 체외충격파 상담 화면', caption: '메디포랩의원 예시 화면 · 체외충격파 (ESWT)' }
+      { id: 'im', label: '내과', img: 'assets/consult-internal.png', alt: '원페이지 컨설트 내과 예시: 위·대장 내시경 상담 화면', caption: '메디포랩의원 예시 화면 · 위·대장 내시경 (사진 칸은 병원 사진으로 채워요)' }
     ];
     const pillOn = 'cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 20px; min-height: 44px; border-radius: 999px; border: 1.5px solid #CC2A2A; background: #CC2A2A; color: #FFFFFF';
     const pillOff = 'cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 20px; min-height: 44px; border-radius: 999px; border: 1.5px solid #E2E8F0; background: #FFFFFF; color: #334155';
