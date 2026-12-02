@@ -341,7 +341,7 @@ body{margin:0}
 
 <div role="group" aria-label="진료과별 예시 화면" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px">
 <sc-for list="{{ specs }}" as="sp" hint-placeholder-count="3">
-<button type="button" onClick="{{ sp.pick }}" aria-pressed="{{ sp.selected }}" style="{{ sp.btnStyle }}">{{ sp.label }}</button>
+<button type="button" onClick="{{ sp.pick }}" aria-pressed="{{ sp.selected }}" aria-disabled="{{ sp.off }}" title="{{ sp.tip }}" style="{{ sp.btnStyle }}">{{ sp.label }}<span style="{{ sp.soonStyle }}">준비 중</span></button>
 </sc-for>
 </div>
 <div style="margin-top: 20px; border-radius: 22px; overflow: hidden; border: 1px solid #F5DADA; box-shadow: 0 30px 60px rgba(204,42,42,0.10); background: #F4F4F3"><img src="{{ spec.img }}" alt="{{ spec.alt }}" style="width: 100%; height: auto; display: block"></div>
@@ -644,7 +644,8 @@ class Comp_page extends DCLogic {
     ];
     const pillOn = 'cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 20px; min-height: 44px; border-radius: 999px; border: 1.5px solid #CC2A2A; background: #CC2A2A; color: #FFFFFF';
     const pillOff = 'cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 20px; min-height: 44px; border-radius: 999px; border: 1.5px solid #E2E8F0; background: #FFFFFF; color: #334155';
-    const specs = specBase.map((x) => ({ ...x, selected: this.state.spec === x.id, btnStyle: this.state.spec === x.id ? pillOn : pillOff, pick: () => this.setState({ spec: x.id }) }));
+    const pillSoon = 'cursor: not-allowed; font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1.5px dashed #D5DAE1; background: #F8FAFC; color: #94A3B8; display: inline-flex; align-items: center; gap: 8px';
+    const specs = specBase.map((x) => { const ready = x.id === 'ortho'; return { ...x, off: ready ? 'false' : 'true', tip: ready ? '' : '예시 화면을 준비하고 있어요', selected: this.state.spec === x.id, btnStyle: !ready ? pillSoon : (this.state.spec === x.id ? pillOn : pillOff), soonStyle: ready ? 'display: none' : 'font-size: 12px; font-weight: 700; color: #94A3B8; background: #EEF1F5; border-radius: 999px; padding: 2px 8px', pick: () => { if (ready) this.setState({ spec: x.id }); } }; });
     const spec = specs.find((x) => x.selected) || specs[0];
     return { ...heroVals,
       chatStart: false,
